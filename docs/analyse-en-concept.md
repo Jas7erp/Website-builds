@@ -58,10 +58,25 @@ storing.
 **Positie:** de elektricien uit Purmerend zelf. Rechtstreeks contact in plaats van een tussenpartij, en heldere uitleg
 in gewone taal. Dit is te onderbouwen zonder claims te verzinnen.
 
+### Wat we van grote installatiebedrijven leren
+
+Feenstra, Hoppenbrouwers en Kemkens zijn in de browser bekeken op 25 december 2026. Unica toonde een botcontrole; daar
+zijn alleen de gepubliceerde teksten gebruikt. We nemen principes over, geen ontwerpen.
+
+| Bedrijf | Wat werkt | Vertaling naar D.W. Install |
+|---|---|---|
+| Feenstra | Servicebalk boven het menu, "Direct naar", eigen bus en mensen in beeld | Balk met plaats, storingshulp en telefoon. Keuzebalk "Waar gaat het om?" onder de hero |
+| Hoppenbrouwers | Grote foto's met tekst erin, donkerblauw, veel wit | Projecten als grote beelden, wissel tussen wit, lichtgrijs en donkerblauw |
+| Kemkens | Dienstkeuze direct onder de hero, één knopkleur, contact op vaste plekken | Okergeel is alleen voor de belangrijkste actie, offerteknop in kop, hero, dienst en slot |
+| Unica | Zakelijke toon, projecten als bewijs | Rustige typografie, projecten met een eigen pagina |
+
+**Verschil:** deze bedrijven winnen op schaal (vestigingen, reviews, keurmerken). D.W. Install wint op nabijheid: u
+spreekt de vakman zelf. Cijfers, sterren en keurmerken staan er niet op zolang ze niet aangetoond zijn.
+
 ## 4. Structuur
 
 ```
-/                   hero, groepenkast (diensten), waarom, projecten, werkwijze, vragen, offerte
+/                   hero, keuzebalk, introductie, groepenkast (diensten), waarom, projecten, werkwijze, vragen, offerte
 /diensten           overzicht
 /diensten/[dienst]  6 pagina's: uitleg, wanneer nodig, wat we doen, vragen, offerte met dienst vooringevuld
 /projecten          portfolio
@@ -82,24 +97,26 @@ Een groepenkast is het hart van elke elektrische installatie en het visitekaartj
 alles gelabeld. Dat is ook het idee achter de site.
 
 - **Herkenbaar element.** De diensten staan als groepen in een kast. Een dienst openen zet de schakelaar om. Drie
-  installatiedraden (bruin, blauw, groen-geel) lopen vanuit de hero de pagina in.
+  installatiedraden (bruin, blauw, groen-geel) verbinden de stappen van de werkwijze.
 - **Logo.** Een huilende wolf voor een maan van horizontale strepen, zoals op de bus en het poloshirt. Het embleem in
   `src/assets/wolf.svg` is nagetekend van een foto. De letters op de bus zijn deels bedekt en niet nagemaakt: de naam
   staat in het lettertype van de site.
-- **Kleur.** Het blauw van de logoletters als hoofdkleur, de donkere inkt van de wolf voor tekst, koel lichtgrijs als
-  basis. Bruin, lichtblauw en groen-geel komen uitsluitend in de installatiedraden voor. De kleuren zijn van een foto
-  geschat, dus de exacte kleurcodes moeten nog van D.W. Install komen.
+- **Kleur.** Wit en donkerblauw, met het blauw van de logoletters voor links en vlakken. Okergeel is het accent, uit de
+  werkkleding op de hero-foto, en is voorbehouden aan de belangrijkste knoppen. Bruin, lichtblauw en groen-geel komen
+  alleen in de installatiedraden voor. Het logoblauw is van een foto geschat.
 - **Typografie.** Archivo, een stevige schreefloze letter. Koppen in de bredere snede, lopende tekst normaal.
-- **Vorm.** Eén kleine afronding (4 px), zoals een inbouwkast. Geen zwevende kaarten met schaduw.
-- **Beweging.** De draden tekenen zich één keer bij het openen. Secties komen rustig in beeld, schakelaars klikken om,
+- **Vorm.** Eén kleine afronding (4 px), zoals een inbouwkast. Schaduw alleen waar iets echt boven de pagina ligt: keuzebalk,
+  groepenkast en formulier.
+- **Beweging.** De draden trekken door tijdens het scrollen. Secties komen rustig in beeld, schakelaars klikken om,
   projectfoto's groeien door naar de detailpagina. Alles staat uit bij `prefers-reduced-motion`.
 
 | Token | Waarde | Gebruik |
 |---|---|---|
-| `--kast` | `#E8EAEE` | paginavlak |
-| `--wit` | `#FCFCFE` | panelen |
-| `--inkt` | `#12162A` | tekst, wolf |
-| `--merk` | `#2B369F` | hoofdkleur, knoppen, maan |
+| `--wit` | `#FFFFFF` | paginavlak |
+| `--kast` | `#F2F4F9` | afwisselende secties |
+| `--nacht` | `#0C1538` | hero, paginakop, voettekst |
+| `--merk` | `#2B369F` | links, offerteblok, logo |
+| `--accent` | `#F9AB1D` | belangrijkste knoppen, iconen op donker |
 | `--bruin`, `--blauw`, `--aarde`, `--geel` | `#7A4A2B`, `#2F7FD0`, `#1D7A48`, `#F0CF1D` | alleen draden |
 
 ## 6. Techniek

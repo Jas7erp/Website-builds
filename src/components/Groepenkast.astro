@@ -21,8 +21,8 @@ import { diensten } from '../data/diensten';
 </div>
 
 <style>
-  .kast { position: relative; min-height: 38rem; padding: 1rem 2.5rem 1rem calc(50% + 1.5rem); display: flex; flex-direction: column; justify-content: center; background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--hoek); }
-  .beeld { position: absolute; inset: 0 50% 0 0; border-radius: 3px 0 0 3px; }
+  .kast { position: relative; min-height: 41rem; padding: 1rem 2.5rem 1rem calc(50% + 1.5rem); display: flex; flex-direction: column; justify-content: center; background: var(--wit); border-radius: var(--hoek); box-shadow: var(--schaduw); }
+  .beeld { position: absolute; inset: 0 50% 0 0; border-radius: var(--hoek) 0 0 var(--hoek); }
   details + details { border-top: 1px solid var(--kast-diep); }
   summary { display: flex; align-items: center; gap: 1.25rem; padding-block: 1rem; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
@@ -34,9 +34,6 @@ import { diensten } from '../data/diensten';
   [open] .schakelaar::after { translate: 0 -17px; background: var(--merk); }
 
   .tekst { padding: 0 0 1.5rem calc(26px + 1.25rem); }
-  .meer { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }
-  .meer :global(.icoon) { transition: translate 0.35s var(--kalm); }
-  .meer:hover :global(.icoon) { translate: 4px 0; }
 
   @media (max-width: 60rem) {
     .kast { min-height: 0; padding: 0.5rem 1.25rem; }

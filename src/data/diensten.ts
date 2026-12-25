@@ -9,6 +9,7 @@ export interface Dienst {
   intro: string;
   foto: string;
   alt: string;
+  voordelen: string[];
   wanneer: string[];
   werk: { titel: string; tekst: string }[];
   vragen: { vraag: string; antwoord: string }[];
@@ -24,6 +25,7 @@ export const diensten: Dienst[] = [
     intro: 'De groepenkast verdeelt en beveiligt alle stroom in uw pand. Is de kast verouderd of vol, dan is dat de eerste plek om aan te pakken.',
     foto: 'groepenkast',
     alt: 'Open verdeelkast met een rij automaten en gekleurde bedrading',
+    voordelen: ['Overbelasting en lekstroom worden op tijd uitgeschakeld', 'Ruimte voor inductie, een laadpaal of een warmtepomp', 'U ziet direct welke groep waarvoor is'],
     wanneer: [
       'U hebt nog een kast met draaistoppen of zonder aardlekschakelaar',
       'U gaat elektrisch koken en hebt een kookgroep nodig',
@@ -50,6 +52,7 @@ export const diensten: Dienst[] = [
     intro: 'Op de juiste plek een stopcontact, een schakelaar waar u hem verwacht en leidingen die na de verbouwing onzichtbaar zijn.',
     foto: 'bedrading',
     alt: 'Twee inbouwdozen met gekleurde draden in een muur tijdens een verbouwing',
+    voordelen: ['Geen verlengsnoeren en stekkerdozen meer nodig', 'Geaarde stopcontacten waar dat hoort', 'Leidingen netjes weggewerkt'],
     wanneer: [
       'U verbouwt een keuken, badkamer of zolder',
       'U gebruikt overal verlengsnoeren en stekkerdozen',
@@ -75,6 +78,7 @@ export const diensten: Dienst[] = [
     intro: 'Goed licht begint bij het lichtpunt en de schakelaar, niet bij de lamp. We leggen aan wat er in de kamer nodig is.',
     foto: 'verlichting',
     alt: 'Keuken met donkergroen eiland, twee hanglampen en ledlicht onder de kasten',
+    voordelen: ['Licht precies waar u kookt, werkt of leest', 'Te dimmen of vanzelf aan en uit', 'Laag verbruik met ledlampen'],
     wanneer: [
       'U krijgt een nieuw plafond en wilt inbouwspots',
       'Uw ledlampen knipperen of zoemen aan de dimmer',
@@ -100,6 +104,7 @@ export const diensten: Dienst[] = [
     intro: 'Een laadpaal vraagt urenlang veel vermogen. Daarom begint de installatie niet bij de paal, maar in de meterkast.',
     foto: 'laadpaal',
     alt: 'Laadpunt aan een bakstenen gevel met een aangesloten auto op de oprit',
+    voordelen: ['Sneller laden dan via een gewoon stopcontact', 'Een eigen beveiligde groep voor de auto', 'Minder kans op overbelasting met load balancing'],
     wanneer: [
       'U rijdt elektrisch of gaat dat binnenkort doen',
       'U laadt nu via een gewoon stopcontact',
@@ -125,6 +130,7 @@ export const diensten: Dienst[] = [
     intro: 'Een groep die uitvalt, doet precies wat hij moet doen: uitschakelen voordat het misgaat. De vraag is waardoor.',
     foto: 'storing',
     alt: 'Handen die met een multimeter de spanning op een stopcontact meten',
+    voordelen: ['U weet wat de oorzaak was', 'Geen onderdelen vervangen die nog goed zijn', 'Duidelijk wat nu moet en wat kan wachten'],
     wanneer: [
       'De aardlekschakelaar springt er steeds uit',
       'Een deel van het huis heeft geen stroom',
@@ -150,6 +156,7 @@ export const diensten: Dienst[] = [
     intro: 'Een nieuwe indeling, meer werkplekken of andere verlichting. We stemmen het werk af op de uren waarop u open bent.',
     foto: 'zakelijk',
     alt: 'Lichte kantoorruimte met zitplekken en een staande lamp',
+    voordelen: ['Genoeg groepen voor uw apparatuur', 'Werk gepland rond uw openingstijden', 'Laag verbruik met ledverlichting'],
     wanneer: [
       'U opent of verhuist een winkel, praktijk of kantoor',
       'Er komen werkplekken of machines bij',

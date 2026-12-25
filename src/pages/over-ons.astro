@@ -1,6 +1,7 @@
 ---
 import Basis from '../layouts/Basis.astro';
 import Paginakop from '../components/Paginakop.astro';
+import Icoon from '../components/Icoon.astro';
 import Foto from '../components/Foto.astro';
 import Werkwijze from '../components/Werkwijze.astro';
 import OfferteBlok from '../components/OfferteBlok.astro';
@@ -8,9 +9,7 @@ import Bevestigen from '../components/Bevestigen.astro';
 import { concept, waarom } from '../data/bedrijf';
 ---
 <Basis titel="Over D.W. Install, elektricien in Purmerend" omschrijving="Maak kennis met D.W. Install aan Yellowstone 30 in Purmerend. Lees waar het bedrijf voor staat en hoe we werken aan de elektra in uw huis of zaak.">
-  <Paginakop titel="Vakwerk zit achter het deurtje" intro="D.W. Install is een installatiebedrijf voor elektra in Purmerend. Het meeste van ons werk ziet u later niet meer. Juist daarom moet het goed zijn." />
-
-  <div class="baan"><div class="foto beeld"><Foto naam="over-ons" alt="Handen van een elektricien aan het werk in een groepenkast" sizes="(max-width: 86rem) 100vw, 86rem" voorrang /></div></div>
+  <Paginakop titel="Vakwerk zit achter het deurtje" intro="D.W. Install is een installatiebedrijf voor elektra in Purmerend. Het meeste van ons werk ziet u later niet meer. Juist daarom moet het goed zijn." foto="over-ons" alt="Handen van een elektricien aan het werk in een groepenkast" />
 
   <section class="baan sectie visie">
     <h2>Hoe we naar elektra kijken</h2>
@@ -21,10 +20,12 @@ import { concept, waarom } from '../data/bedrijf';
     </div>
   </section>
 
+  <div class="foto band onthul"><Foto naam="bedrading" alt="Twee inbouwdozen met gekleurde draden in een muur tijdens een verbouwing" /></div>
+
   <section class="staat">
     <div class="baan">
       <h2>Waar we voor staan <Bevestigen ok={waarom.bevestigd} /></h2>
-      <dl>{waarom.punten.map((p) => <div class="in-beeld"><dt>{p.titel}</dt><dd>{p.tekst}</dd></div>)}</dl>
+      <dl>{waarom.punten.map((p) => <div class="in-beeld"><dt><Icoon naam={p.icoon} />{p.titel}</dt><dd>{p.tekst}</dd></div>)}</dl>
     </div>
   </section>
 
@@ -33,13 +34,14 @@ import { concept, waarom } from '../data/bedrijf';
 </Basis>
 
 <style>
-  .beeld { aspect-ratio: 16 / 8; }
+  .band { height: clamp(18rem, 42vw, 38rem); border-radius: 0; }
+  dt :global(.icoon) { width: 2.2rem; height: 2.2rem; margin-bottom: 0.7rem; color: var(--merk); }
   .visie { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem 4rem; }
   .visie .groot { color: var(--inkt); }
-  .aanvullen { padding: 1rem 1.25rem; background: #fbeea0; border-radius: var(--hoek); font-size: 1rem; }
-  .staat { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--wit); }
+  .aanvullen { padding: 1rem 1.25rem; border: 1px dashed var(--merk); background: var(--concept); border-radius: var(--hoek); font-size: 1rem; }
+  .staat { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; margin-top: 2.5rem; }
   dt { font-size: 1.35rem; font-weight: 660; font-stretch: 112%; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
   dd { margin: 0; color: var(--inkt-zacht); max-width: 48ch; }
-  @media (max-width: 48rem) { .visie, dl { grid-template-columns: 1fr; } .beeld { aspect-ratio: 4 / 3; } }
+  @media (max-width: 48rem) { .visie, dl { grid-template-columns: 1fr; } }
 </style>

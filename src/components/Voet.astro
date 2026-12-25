@@ -5,10 +5,10 @@ import { bedrijf, telLink } from '../data/bedrijf';
 import { diensten } from '../data/diensten';
 const { telefoon, email, kvk, btw, postcode } = bedrijf;
 ---
-<footer>
+<footer class="donker">
   <div class="baan rooster">
     <div class="stapel">
-      <Logo />
+      <Logo licht />
       <address>
         {bedrijf.straat}<br />{postcode.waarde} {bedrijf.plaats}<br />
         <a href={telLink}>{telefoon.waarde}</a> <Bevestigen ok={telefoon.bevestigd} /><br />
@@ -42,10 +42,11 @@ const { telefoon, email, kvk, btw, postcode } = bedrijf;
   address { font-style: normal; line-height: 1.8; }
   h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 0.9rem; }
   li + li { margin-top: 0.15rem; }
-  a { color: inherit; text-decoration-color: transparent; transition: text-decoration-color 0.25s; }
+  a { text-decoration-color: transparent; transition: text-decoration-color 0.25s; }
   a:hover, address a, .onder a { text-decoration-color: currentColor; }
   li a { display: inline-block; padding-block: 0.2rem; }
-  .onder { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 4rem; font-size: 0.92rem; color: var(--inkt-zacht); }
+
+  .onder { padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 4rem; font-size: 0.92rem; color: #c3cbe4; }
   .onder a { margin-left: auto; }
   @media (max-width: 48rem) {
     .rooster { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }

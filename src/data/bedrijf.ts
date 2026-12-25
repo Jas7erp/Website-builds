@@ -29,11 +29,11 @@ export const telLink = `tel:+31${bedrijf.telefoon.waarde.replace(/\D/g, '').repl
 export const waarom = {
   bevestigd: false,
   punten: [
-    { titel: 'Rechtstreeks contact', tekst: 'U belt of mailt met D.W. Install zelf. Uw aanvraag gaat niet via een vergelijker naar andere bedrijven.' },
-    { titel: 'Uit Purmerend', tekst: 'Gevestigd aan Yellowstone 30. Een vakman in de buurt, die de woningen hier kent.' },
-    { titel: 'Uitleg in gewone taal', tekst: 'U hoort wat er moet gebeuren, waarom dat nodig is en wat ook kan wachten.' },
-    { titel: 'Netjes achtergelaten', tekst: 'Groepen gelabeld, installatie getest en de werkplek opgeruimd.' },
-  ],
+    { icoon: 'gesprek', titel: 'Rechtstreeks contact', tekst: 'U belt of mailt met D.W. Install zelf. Uw aanvraag gaat niet via een vergelijker naar andere bedrijven.' },
+    { icoon: 'buurt', titel: 'Uit Purmerend', tekst: 'Gevestigd aan Yellowstone 30. Een vakman in de buurt, die de woningen hier kent.' },
+    { icoon: 'uitleg', titel: 'Uitleg in gewone taal', tekst: 'U hoort wat er moet gebeuren, waarom dat nodig is en wat ook kan wachten.' },
+    { icoon: 'label', titel: 'Netjes achtergelaten', tekst: 'Groepen gelabeld, installatie getest en de werkplek opgeruimd.' },
+  ] as const,
 };
 
 export const werkwijze = {

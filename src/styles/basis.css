@@ -3,15 +3,19 @@
 @view-transition { navigation: auto; }
 
 :root {
-  --kast: #e8eaee;
-  --kast-diep: #d3d7e0;
-  --wit: #fcfcfe;
-  --inkt: #12162a;
-  --inkt-zacht: #474d61;
-  --lijn: #b8becb;
+  --kast: #f2f4f9;
+  --kast-diep: #dde2ee;
+  --wit: #fff;
+  --inkt: #0c1430;
+  --inkt-zacht: #48506b;
+  --lijn: #cfd5e3;
   /* Uit het logo: blauw van de letters, inkt van de wolf. */
   --merk: #2b369f;
-  --merk-diep: #1b2370;
+  --nacht: #0c1538;
+  --accent: #f9ab1d;
+  --accent-diep: #e79a0b;
+  /* Conceptmarkeringen, verdwijnen bij publicatie. */
+  --concept: #e4e8ff;
   /* Alleen voor de installatiedraden. */
   --bruin: #7a4a2b;
   --blauw: #2f7fd0;
@@ -21,6 +25,7 @@
   --hoek: 4px;
   --rand: clamp(1.25rem, 4vw, 3.5rem);
   --sectie: clamp(4.5rem, 9vw, 8rem);
+  --schaduw: 0 1px 2px rgb(12 21 56 / 0.06), 0 1.25rem 3rem -1rem rgb(12 21 56 / 0.22);
   --kalm: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
   interpolate-size: allow-keywords;
@@ -31,7 +36,7 @@
   * { margin: 0; }
   html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--kast);
+    background: var(--wit);
     color: var(--inkt);
     font: 400 1.0625rem/1.6 'Archivo Variable', system-ui, sans-serif;
     overflow-wrap: break-word;
@@ -40,8 +45,8 @@
   img, svg { display: block; max-width: 100%; }
   img { height: auto; }
   h1, h2, h3 { font-stretch: 112%; font-weight: 660; line-height: 1.08; letter-spacing: -0.018em; text-wrap: balance; }
-  h1 { font-size: clamp(2.3rem, 4.5vw, 4rem); }
-  h2 { font-size: clamp(1.85rem, 3.2vw, 2.85rem); }
+  h1 { font-size: clamp(2.4rem, 4.6vw, 4.25rem); }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
   h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.008em; }
   p { text-wrap: pretty; max-width: 62ch; }
   a { color: var(--merk); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
@@ -58,6 +63,14 @@
   .groot { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--inkt-zacht); }
   .zacht { color: var(--inkt-zacht); }
   .stapel > * + * { margin-top: 1.25rem; }
+  .donker { background: var(--nacht); color: var(--wit); }
+  .donker a:not(.knop) { color: inherit; }
+  .donker :is(.zacht, .groot) { color: #c3cbe4; }
+  .donker :focus-visible { outline-color: var(--accent); }
+  .koprij { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.75rem 2rem; margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
+  .meer { display: inline-flex; align-items: center; gap: 0.5rem; padding-block: 0.3rem; font-weight: 600; }
+  .meer .icoon { flex: none; transition: translate 0.35s var(--kalm); }
+  .meer:hover .icoon { translate: 4px 0; }
   .foto { overflow: hidden; border-radius: var(--hoek); background: var(--kast-diep); }
   .foto img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--kalm); }
   a:hover .foto img { scale: 1.035; }
@@ -76,6 +89,10 @@
       animation-range: entry 0% entry min(100%, 22rem);
     }
   }
+  @supports (animation-timeline: view()) {
+    .onthul { animation: onthul linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 30rem); }
+  }
+  @keyframes onthul { from { clip-path: inset(14% 0 0 0); } }
   @keyframes in-beeld { from { opacity: 0; translate: 0 2rem; } }
 }
 

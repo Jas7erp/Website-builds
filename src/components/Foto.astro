@@ -6,7 +6,7 @@ interface Props { naam: string; alt: string; sizes?: string; voorrang?: boolean 
 const { naam, alt, sizes = '100vw', voorrang = false } = Astro.props;
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/foto/*.{jpg,jpeg,png,webp}', { eager: true });
 const foto = Object.entries(fotos).find(([pad]) => pad.replace(/^.*\/|\.\w+$/g, '') === naam)?.[1].default;
-const widths = foto && [...new Set([480, 800, 1200, 1600].map((b) => Math.min(b, foto.width)))];
+const widths = foto && [...new Set([480, 800, 1200, 1600, 2400].map((b) => Math.min(b, foto.width)))];
 ---
 {foto
   ? <Image src={foto} alt={alt} widths={widths} sizes={sizes} quality={74} loading={voorrang ? 'eager' : 'lazy'} fetchpriority={voorrang ? 'high' : undefined} />

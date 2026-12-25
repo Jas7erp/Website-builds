@@ -1,13 +1,38 @@
 ---
-interface Props { titel: string; intro: string }
+import Foto from './Foto.astro';
+interface Props { titel: string; intro: string; foto?: string; alt?: string; terug?: { href: string; naam: string } }
+const { titel, intro, foto, alt = '', terug } = Astro.props;
 ---
-<div class="baan paginakop">
-  <h1>{Astro.props.titel}</h1>
-  <p class="groot">{Astro.props.intro}</p>
+<div class:list={['donker', 'paginakop', { met: foto }]}>
+  <div class="tekst">
+    {terug && <a class="terug" href={terug.href}>{terug.naam}</a>}
+    <h1>{titel}</h1>
+    <p class="groot">{intro}</p>
+    <slot />
+  </div>
+  {foto && <div class="beeld"><Foto naam={foto} alt={alt} sizes="(max-width: 60rem) 100vw, 50vw" voorrang /></div>}
 </div>
 
 <style>
-  .paginakop { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 4rem); }
+  .tekst { padding: clamp(3rem, 6vw, 5.5rem) max(var(--rand), (100vw - 86rem) / 2 + var(--rand)); }
+  .paginakop:not(.met) { margin-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .terug { display: inline-block; padding-block: 0.4rem; margin-bottom: 1rem; }
   h1 { max-width: 20ch; }
-  p { margin-top: 1.25rem; max-width: 50ch; }
+  .groot { margin-top: 1.25rem; max-width: 46ch; }
+  .tekst > :global(.knop) { margin-top: 2rem; }
+  .met { display: grid; grid-template-columns: 1fr 1fr; min-height: min(38rem, 78dvh); }
+  .met .tekst { align-self: center; padding-right: clamp(2rem, 5vw, 5rem); }
+  .met h1 { font-size: clamp(2.3rem, 3.9vw, 3.75rem); }
+  .beeld { position: relative; overflow: hidden; }
+  .beeld :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (prefers-reduced-motion: no-preference) {
+    .beeld :global(img) { animation: rust 1.4s var(--kalm); }
+    @keyframes rust { from { scale: 1.06; } }
+  }
+  @media (max-width: 60rem) {
+    .met { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .met h1 { font-size: clamp(1.9rem, 10vw, 2.9rem); }
+    .met .tekst { padding-right: var(--rand); }
+    .beeld { aspect-ratio: 3 / 2; }
+  }
 </style>

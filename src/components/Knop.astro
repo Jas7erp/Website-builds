@@ -1,5 +1,5 @@
 ---
-interface Props { href?: string; variant?: 'vol' | 'lijn' | 'licht' }
+interface Props { href?: string; variant?: 'vol' | 'lijn' }
 const { href, variant = 'vol' } = Astro.props;
 const Tag = href ? 'a' : 'button';
 ---
@@ -16,11 +16,11 @@ const Tag = href ? 'a' : 'button';
   .knop:active { translate: 0 1px; }
   .knop :global(.icoon) { transition: translate 0.35s var(--kalm); }
   .knop:hover :global(.icoon) { translate: 3px 0; }
-  .vol { background: var(--merk); color: var(--wit); }
-  .vol:hover { background: var(--merk-diep); }
+  .vol { background: var(--accent); color: var(--inkt); }
+  .vol:hover { background: var(--accent-diep); }
   .lijn { border-color: var(--inkt); color: var(--inkt); }
   .lijn:hover { background: var(--inkt); color: var(--wit); }
-  .licht { background: var(--wit); color: var(--merk-diep); }
-  .licht:hover { background: var(--kast-diep); }
+  :global(.donker) .lijn { border-color: rgb(255 255 255 / 0.65); color: var(--wit); }
+  :global(.donker) .lijn:hover { background: var(--wit); color: var(--inkt); }
   .knop:disabled { opacity: 0.6; cursor: progress; }
 </style>

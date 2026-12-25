@@ -7,5 +7,5 @@ const { ok, tekst = 'te bevestigen' } = Astro.props;
 {concept && !ok && <span class="markering">{tekst}</span>}
 
 <style>
-  .markering { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 3px; background: #fbeea0; color: var(--inkt); font: 500 0.78rem/1.4 'Archivo Variable', sans-serif; letter-spacing: 0; vertical-align: middle; }
+  .markering { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 3px; border: 1px dashed var(--merk); background: var(--concept); color: var(--inkt); font: 500 0.78rem/1.4 'Archivo Variable', sans-serif; letter-spacing: 0; vertical-align: middle; }
 </style>

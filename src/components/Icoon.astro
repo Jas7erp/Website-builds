@@ -8,9 +8,13 @@ import mail from '@phosphor-icons/core/regular/envelope-simple.svg?raw';
 import klok from '@phosphor-icons/core/regular/clock.svg?raw';
 import let_op from '@phosphor-icons/core/regular/warning.svg?raw';
 import vink from '@phosphor-icons/core/regular/check.svg?raw';
+import gesprek from '@phosphor-icons/core/regular/chat-circle-text.svg?raw';
+import buurt from '@phosphor-icons/core/regular/map-pin-area.svg?raw';
+import uitleg from '@phosphor-icons/core/regular/list-checks.svg?raw';
+import label from '@phosphor-icons/core/regular/tag.svg?raw';
 import plus from '@phosphor-icons/core/regular/plus.svg?raw';
 
-const iconen = { pijl, bellen, menu, sluiten, plaats, mail, klok, let_op, vink, plus };
+const iconen = { pijl, bellen, menu, sluiten, plaats, mail, klok, let_op, vink, gesprek, buurt, uitleg, label, plus };
 interface Props { naam: keyof typeof iconen }
 ---
 <Fragment set:html={iconen[Astro.props.naam].replace('<svg', '<svg class="icoon" aria-hidden="true" width="22" height="22"')} />

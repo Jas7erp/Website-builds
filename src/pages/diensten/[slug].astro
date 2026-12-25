@@ -1,6 +1,6 @@
 ---
 import Basis from '../../layouts/Basis.astro';
-import Foto from '../../components/Foto.astro';
+import Paginakop from '../../components/Paginakop.astro';
 import Icoon from '../../components/Icoon.astro';
 import Knop from '../../components/Knop.astro';
 import Vragen from '../../components/Vragen.astro';
@@ -17,19 +17,20 @@ const { d } = Astro.props;
   omschrijving={`${d.kort} D.W. Install in Purmerend. Vraag een offerte aan.`}
   schema={{ '@type': 'Service', name: d.kop, description: d.kort, areaServed: 'Purmerend', provider: bedrijfSchema }}
 >
-  <div class="baan kop">
-    <div>
-      <a class="terug" href="/diensten">Alle diensten</a>
-      <h1>{d.kop}</h1>
-      <p class="groot">{d.intro} <Bevestigen ok={d.bevestigd} tekst="voorstel" /></p>
-      <Knop href={`/offerte?dienst=${d.slug}`}>Offerte aanvragen <Icoon naam="pijl" /></Knop>
-    </div>
-    <div class="foto"><Foto naam={d.foto} alt={d.alt} sizes="(max-width: 60rem) 100vw, 55vw" voorrang /></div>
-  </div>
+  <Paginakop titel={d.kop} intro={d.intro} foto={d.foto} alt={d.alt} terug={{ href: '/diensten', naam: 'Alle diensten' }}>
+    <Knop href={`/offerte?dienst=${d.slug}`}>Offerte aanvragen <Icoon naam="pijl" /></Knop>
+  </Paginakop>
 
   <section class="baan sectie wanneer">
-    <h2>Wanneer is dit iets voor u?</h2>
-    <ul class="vinklijst groot">{d.wanneer.map((w) => <li><Icoon naam="vink" />{w}</li>)}</ul>
+    <div>
+      <h2>Wanneer is dit iets voor u?</h2>
+      <ul class="punten">{d.wanneer.map((w) => <li>{w}</li>)}</ul>
+    </div>
+    <div class="oplevert">
+      <h2>Wat levert het op?</h2>
+      <ul class="vinklijst">{d.voordelen.map((v) => <li><Icoon naam="vink" />{v}</li>)}</ul>
+      <Bevestigen ok={d.bevestigd} tekst="voorstel" />
+    </div>
   </section>
 
   <section class="werk">
@@ -54,14 +55,12 @@ const { d } = Astro.props;
 </Basis>
 
 <style>
-  .kop { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 4vw, 3.5rem) 0; }
-  .kop .foto { aspect-ratio: 5 / 4; }
-  .terug { display: inline-block; padding-block: 0.4rem; margin-bottom: 1rem; }
-  h1 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); }
-  .kop .groot { margin-block: 1.25rem 2rem; }
-  .wanneer { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem 4rem; }
-  .wanneer li { color: var(--inkt); }
-  .werk { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--wit); }
+  .wanneer { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem clamp(2.5rem, 6vw, 6rem); align-items: start; }
+  .punten { margin-top: 1.75rem; font-size: 1.15rem; }
+  .punten li { padding-block: 1.05rem; border-top: 1px solid var(--lijn); }
+  .oplevert { display: grid; gap: 1.5rem; justify-items: start; padding: clamp(1.75rem, 3vw, 2.5rem); border-top: 4px solid var(--accent); box-shadow: var(--schaduw); }
+  .oplevert h2 { font-size: 1.6rem; }
+  .werk { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--kast); }
   .kolommen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.25rem; }
   .kolommen h3 { margin-bottom: 0.5rem; }
   .vragen > :global(div) { max-width: 54rem; margin-top: 1rem; }
@@ -70,6 +69,6 @@ const { d } = Astro.props;
   .andere h2 { font-size: 1.4rem; margin-bottom: 1rem; }
   .andere ul { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .andere a { display: block; padding: 0.65rem 1.1rem; border: 1.5px solid var(--lijn); border-radius: var(--hoek); color: var(--inkt); font-weight: 500; text-decoration: none; transition: border-color 0.25s, background 0.25s; }
-  .andere a:hover { border-color: var(--merk); background: var(--wit); }
-  @media (max-width: 60rem) { .kop, .wanneer, .kolommen { grid-template-columns: 1fr; } }
+  .andere a:hover { border-color: var(--merk); background: var(--kast); }
+  @media (max-width: 60rem) { .wanneer, .kolommen { grid-template-columns: 1fr; } }
 </style>

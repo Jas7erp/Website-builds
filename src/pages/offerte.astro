@@ -24,7 +24,9 @@ import { bedrijf, telLink } from '../data/bedrijf';
 </Basis>
 
 <style>
-  .rooster { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; padding-bottom: 2rem; }
+  .rooster { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; padding-bottom: var(--sectie); }
+  /* Formulier begint in de donkere kop. */
+  .rooster > :global(form) { position: relative; margin-top: calc(-1 * clamp(5rem, 7vw, 6.75rem)); }
   aside { position: sticky; top: 7rem; }
   h2 { font-size: 1.4rem; }
   .bel { padding-top: 1.25rem; border-top: 1px solid var(--lijn); }

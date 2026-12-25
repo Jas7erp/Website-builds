@@ -3,7 +3,7 @@ import Draden from './Draden.astro';
 import Bevestigen from './Bevestigen.astro';
 import { werkwijze } from '../data/bedrijf';
 ---
-<section class="sectie">
+<section class="sectie vlak">
   <div class="baan">
     <h2>Zo gaat het in zijn werk <Bevestigen ok={werkwijze.bevestigd} /></h2>
   </div>
@@ -14,6 +14,7 @@ import { werkwijze } from '../data/bedrijf';
 </section>
 
 <style>
+  .vlak { background: var(--kast); }
   .route { margin-top: 3rem; }
   ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
   li { position: relative; padding-top: 2.25rem; }

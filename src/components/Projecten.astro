@@ -1,5 +1,6 @@
 ---
 import Foto from './Foto.astro';
+import Icoon from './Icoon.astro';
 import Bevestigen from './Bevestigen.astro';
 import { projecten } from '../data/projecten';
 interface Props { niveau?: 'h2' | 'h3' }
@@ -12,25 +13,28 @@ const { niveau: Titel = 'h3' } = Astro.props;
         <div class="foto" style={`view-transition-name: ${p.slug}`}>
           <Foto naam={p.foto} alt={p.alt} sizes={i % 3 === 0 ? '(max-width: 48rem) 100vw, 86rem' : '(max-width: 48rem) 100vw, 43rem'} />
         </div>
-        <Titel>{p.titel}</Titel>
-        <p class="zacht">{p.kort}</p>
-        <Bevestigen ok={p.bevestigd} tekst="voorbeeldproject" />
+        <div class="bijschrift">
+          <Titel>{p.titel}</Titel>
+          <p>{p.kort} <Bevestigen ok={p.bevestigd} tekst="voorbeeldproject" /></p>
+          <span class="pijl"><Icoon naam="pijl" /></span>
+        </div>
       </a>
     </li>
   ))}
 </ul>
 
 <style>
-  ul { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3.5rem 1.75rem; }
+  ul { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1rem, 1.75vw, 1.75rem); }
   li:nth-child(3n + 1) { grid-column: 1 / -1; }
-  li:nth-child(3n + 1) .foto { aspect-ratio: 2 / 1; }
-  .foto { height: clamp(16rem, 30vw, 27rem); margin-bottom: 1.2rem; }
-  li:nth-child(3n + 1) .foto { height: auto; }
-  a { display: block; color: inherit; text-decoration: none; }
-  h2, h3 { font-size: 1.4rem; margin-bottom: 0.3rem; text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: 0.2em; transition: text-decoration-color 0.3s; }
-  a:hover :is(h2, h3) { text-decoration-color: var(--merk); }
+  a { position: relative; display: block; height: clamp(20rem, 34vw, 30rem); color: var(--wit); text-decoration: none; }
+  li:nth-child(3n + 1) a { height: clamp(22rem, 46vw, 40rem); }
+  .foto { height: 100%; }
+  .bijschrift { position: absolute; inset: auto 0 0; padding: 6rem 5.5rem 1.75rem clamp(1.25rem, 2.5vw, 2.25rem); border-radius: 0 0 var(--hoek) var(--hoek); background: linear-gradient(transparent, rgb(12 21 56 / 0.72) 45%, rgb(12 21 56 / 0.94)); }
+  h2, h3 { font-size: clamp(1.4rem, 2vw, 1.85rem); margin-bottom: 0.35rem; }
+  .pijl { position: absolute; right: clamp(1.25rem, 2.5vw, 2.25rem); bottom: 1.75rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--hoek); background: var(--accent); color: var(--inkt); transition: translate 0.4s var(--kalm); }
+  a:hover .pijl { translate: 6px 0; }
   @media (max-width: 48rem) {
-    ul { grid-template-columns: 1fr; gap: 2.75rem; }
-    li .foto, li:nth-child(3n + 1) .foto { height: auto; aspect-ratio: 3 / 2; }
+    ul { grid-template-columns: 1fr; }
+    li:nth-child(n) { grid-column: auto; }
   }
 </style>

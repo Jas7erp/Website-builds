@@ -68,7 +68,7 @@ const url = bedrijf.formulierUrl.waarde;
 <script>
   type Veld = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
-  for (const form of document.querySelectorAll('form')) {
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[method=post]')) {
     const status = form.querySelector<HTMLElement>('.status')!;
     const knop = form.querySelector('button')!;
     const velden = [...form.querySelectorAll<Veld>('[data-fout]')];
@@ -130,7 +130,7 @@ const url = bedrijf.formulierUrl.waarde;
 </script>
 
 <style>
-  form { display: grid; gap: 1.6rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--hoek); }
+  form { display: grid; gap: 1.6rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--hoek); box-shadow: var(--schaduw); }
   .val { position: absolute; left: -999rem; }
   .veld { display: grid; gap: 0.45rem; align-content: start; }
   .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.25rem; }
