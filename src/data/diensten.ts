@@ -23,8 +23,8 @@ export const diensten: Dienst[] = [
     kop: 'Groepenkast vervangen of uitbreiden',
     kort: 'Een nieuwe kast, extra groepen of een aparte groep voor koken, laden of verwarmen.',
     intro: 'De groepenkast verdeelt en beveiligt alle stroom in uw pand. Is de kast verouderd of vol, dan is dat de eerste plek om aan te pakken.',
-    foto: 'groepenkast',
-    alt: 'Open verdeelkast met een rij automaten en gekleurde bedrading',
+    foto: 'meterkast',
+    alt: 'Elektricien zet draden vast in een open groepenkast',
     voordelen: ['Overbelasting en lekstroom worden op tijd uitgeschakeld', 'Ruimte voor inductie, een laadpaal of een warmtepomp', 'U ziet direct welke groep waarvoor is'],
     wanneer: [
       'U hebt nog een kast met draaistoppen of zonder aardlekschakelaar',
@@ -77,7 +77,7 @@ export const diensten: Dienst[] = [
     kort: 'Inbouwspots, dimmers, buitenlampen en lichtpunten op de plek waar u ze nodig hebt.',
     intro: 'Goed licht begint bij het lichtpunt en de schakelaar, niet bij de lamp. We leggen aan wat er in de kamer nodig is.',
     foto: 'verlichting',
-    alt: 'Keuken met donkergroen eiland, twee hanglampen en ledlicht onder de kasten',
+    alt: 'Brandende hanglamp boven een houten eettafel',
     voordelen: ['Licht precies waar u kookt, werkt of leest', 'Te dimmen of vanzelf aan en uit', 'Laag verbruik met ledlampen'],
     wanneer: [
       'U krijgt een nieuw plafond en wilt inbouwspots',

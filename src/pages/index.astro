@@ -3,18 +3,20 @@ import Basis from '../layouts/Basis.astro';
 import Knop from '../components/Knop.astro';
 import Icoon from '../components/Icoon.astro';
 import Foto from '../components/Foto.astro';
-import wolf from '../assets/wolf.svg?url';
-import Groepenkast from '../components/Groepenkast.astro';
+import wolf from '../assets/wolf.svg?raw';
+import Diensten from '../components/Diensten.astro';
 import Projecten from '../components/Projecten.astro';
 import Werkwijze from '../components/Werkwijze.astro';
 import Vragen from '../components/Vragen.astro';
 import OfferteBlok from '../components/OfferteBlok.astro';
 import Bevestigen from '../components/Bevestigen.astro';
 import { waarom } from '../data/bedrijf';
-import { diensten } from '../data/diensten';
 import { projecten } from '../data/projecten';
 import { bedrijfSchema } from '../data/schema';
 
+// Het embleem met een witte maan, voor op het blauwe vlak.
+const witteMaan = `data:image/svg+xml,${encodeURIComponent(wolf.replace('#2436d9', '#fff'))}`;
+const zin = 'Stroom valt pas op als er iets mee is. D.W. Install zorgt dat u er niet over na hoeft te denken.'.split(' ');
 const vragen = [
   { vraag: 'Wat zet ik in mijn offerteaanvraag?', antwoord: 'Beschrijf wat er nu is, wat u wilt en wanneer het klaar moet zijn. Maak alvast een foto van de open meterkast. Die is handig als we contact met u opnemen.' },
   { vraag: 'Heb ik een extra groep nodig voor een inductiekookplaat?', antwoord: 'Meestal wel. Een inductiekookplaat vraagt veel vermogen en krijgt daarom een eigen kookgroep. Of die in uw kast past, is te zien aan de vrije ruimte in de meterkast.' },
@@ -28,65 +30,52 @@ const vragen = [
   schema={bedrijfSchema}
 >
   <section class="hero donker">
-    <div class="hero-foto"><Foto naam="hero" alt="Hand in werkhandschoen met een gestripte kabel: een bruine, blauwe en groen-gele draad" voorrang /></div>
-    <div class="baan hero-tekst">
-      <h1>Uw elektricien in Purmerend, voor huis en zaak.</h1>
-      <p class="groot">Een groepenkast die bij uw verbruik past, een laadpaal op de oprit of een storing die maar terugkomt. D.W. Install werkt aan de hele installatie.</p>
-      <div class="knoppen">
-        <Knop href="/offerte">Offerte aanvragen <Icoon naam="pijl" /></Knop>
-        <Knop href="/diensten" variant="lijn">Bekijk diensten</Knop>
+    <div class="scene">
+      <Foto naam="licht-uit" alt="" sizes="max(100vw, 130vh)" voorrang />
+      <div class="aan"><Foto naam="licht-aan" alt="Keuken in de avond met hanglampen, inbouwspots en ledverlichting onder de kastjes" sizes="max(100vw, 130vh)" voorrang /></div>
+    </div>
+    <div class="baan inhoud">
+      <div class="rij">
+        <div>
+          <p class="groot">Van groepenkast tot laatste lichtpunt. D.W. Install werkt aan de elektra in woningen en bedrijfspanden.</p>
+          <div class="knoppen">
+            <Knop href="/offerte">Offerte aanvragen <Icoon naam="pijl" /></Knop>
+          </div>
+        </div>
+        <label class="schakelaar">
+          <input id="licht" type="checkbox" role="switch" checked autocomplete="off" />
+          <span class="plaat" aria-hidden="true"><span class="wip"></span></span>
+          <span>Licht</span>
+        </label>
       </div>
+      <h1>Elektricien in Purmerend</h1>
     </div>
   </section>
 
-  <div class="baan">
-    <form class="keuze" action="/offerte">
-      <label for="start">Waar gaat het om?</label>
-      <select id="start" name="dienst">
-        <option value="">Kies een onderwerp</option>
-        {diensten.map((d) => <option value={d.slug}>{d.titel}</option>)}
-        <option value="anders">Iets anders</option>
-      </select>
-      <Knop>Naar de aanvraag <Icoon naam="pijl" /></Knop>
-    </form>
-  </div>
-
-  <section class="baan sectie intro">
-    <div class="stapel">
-      <h2>Stroom valt pas op als er iets mee is</h2>
-      <p class="groot">D.W. Install zorgt dat u er niet over na hoeft te denken: een kast die klopt, stopcontacten waar u ze nodig hebt en een installatie die meegroeit met uw huis of zaak.</p>
-      <p>U hebt rechtstreeks contact met het bedrijf zelf, gevestigd aan Yellowstone 30 in Purmerend. Zo hoeft u uw verhaal maar één keer te vertellen.</p>
-      <p><a class="meer" href="/over-ons">Maak kennis met D.W. Install <Icoon naam="pijl" /></a></p>
-    </div>
-    <div class="intro-beeld">
-      <div class="foto onthul"><Foto naam="meterkast" alt="Handen van een elektricien die draden aansluit in een lichtgrijze groepenkast" sizes="(max-width: 60rem) 100vw, 45vw" /></div>
-      <img class="embleem" src={wolf} alt="" width="150" height="150" loading="lazy" />
-    </div>
+  <section class="baan sectie zin">
+    <p>{zin.map((w) => <><span>{w}</span>{' '}</>)}</p>
+    <a class="meer groot" href="/over-ons">Maak kennis met D.W. Install <Icoon naam="pijl" /></a>
   </section>
 
-  <section class="vlak sectie">
+  <section class="baan diensten">
+    <div class="koprij"><h2>Waar kunnen we u mee helpen?</h2></div>
+    <Diensten />
+  </section>
+
+  <section class="waarom donker sectie">
+    <img class="maan" src={witteMaan} alt="" width="904" height="904" loading="lazy" />
     <div class="baan">
-      <div class="koprij"><h2>Waar kunnen we u mee helpen?</h2><a class="meer" href="/diensten">Alle diensten <Icoon naam="pijl" /></a></div>
-      <Groepenkast />
-    </div>
-  </section>
-
-  <section class="donker sectie">
-    <div class="baan waarom">
-      <div class="stapel">
-        <h2>Waarom D.W. Install?</h2>
-        <p class="groot">U spreekt de vakman zelf, van de eerste vraag tot de laatste schakelaar.</p>
-        <Bevestigen ok={waarom.bevestigd} />
-      </div>
+      <h2>U spreekt de vakman zelf.</h2>
+      <Bevestigen ok={waarom.bevestigd} />
       <ul>
-        {waarom.punten.map((p) => <li class="in-beeld"><Icoon naam={p.icoon} /><div><h3>{p.titel}</h3><p class="zacht">{p.tekst}</p></div></li>)}
+        {waarom.punten.map((p) => <li class="in-beeld"><h3>{p.titel}</h3><p>{p.tekst}</p></li>)}
       </ul>
     </div>
   </section>
 
   {projecten.length > 0 && (
     <section class="baan sectie">
-      <div class="koprij"><h2>Projecten</h2><a class="meer" href="/projecten">Alle projecten <Icoon naam="pijl" /></a></div>
+      <div class="koprij"><h2>Projecten</h2><a class="meer groot" href="/projecten">Alle projecten <Icoon naam="pijl" /></a></div>
       <Projecten />
     </section>
   )}
@@ -94,77 +83,93 @@ const vragen = [
   <Werkwijze />
 
   <section class="baan hulp">
+    <h2>Goed om te weten</h2>
     <div>
-      <h2>Veelgestelde vragen</h2>
       <Vragen vragen={vragen} />
+      <a class="storing" href="/stroomstoring">
+        <strong>Geen stroom?</strong>
+        <span>Vind in vijf stappen de oorzaak</span>
+        <Icoon naam="pijl" />
+      </a>
     </div>
-    <aside>
-      <Icoon naam="let_op" />
-      <h3>Geen stroom?</h3>
-      <p>Loop eerst de controlelijst door. Vaak weet u binnen een paar minuten welke groep of welk apparaat de oorzaak is.</p>
-      <Knop href="/stroomstoring" variant="lijn">Naar de controlelijst</Knop>
-    </aside>
   </section>
 
   <OfferteBlok />
 </Basis>
 
 <style>
-  .hero { position: relative; display: grid; align-items: center; min-height: clamp(36rem, 100dvh - 12.5rem, 50rem); overflow: hidden; isolation: isolate; }
-  /* Rechts uitgelijnd: de rustige linkerkant van de foto valt onder de tekst. */
-  .hero-foto { position: absolute; inset: 0 0 0 17%; z-index: -1; }
-  .hero-foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  .hero-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--nacht) 0%, rgb(12 21 56 / 0.82) 24%, rgb(12 21 56 / 0) 58%); }
-  .hero-tekst { padding-block: 3rem 6.25rem; }
-  h1 { max-width: 12.5ch; font-size: clamp(2.5rem, 4.7vw, 4.7rem); line-height: 1.02; }
-  .hero .groot { margin-top: 1.5rem; max-width: 38ch; color: #dfe4f4; }
-  .knoppen { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.25rem; }
+  .hero { position: relative; display: grid; align-items: end; min-height: calc(100dvh - 1.9rem); overflow: hidden; isolation: isolate; }
+  .scene, .aan { position: absolute; inset: 0; }
+  .scene { z-index: -1; }
+  .scene :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .aan { opacity: 0; transition: opacity 0.9s; }
+  .hero:has(#licht:checked) .aan { opacity: 1; transition: opacity 0.12s; }
+  .scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(11 13 26 / 0.62), transparent 22%, transparent 38%, rgb(11 13 26 / 0.62) 72%, rgb(11 13 26 / 0.88)); }
+  .inhoud { padding-block: 9rem clamp(1.25rem, 2.2vw, 2.25rem); }
+  .rij { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+  .rij .groot { max-width: 31ch; }
+  .knoppen { margin-top: 1.75rem; }
+  h1 { margin-top: clamp(1.75rem, 3.2vw, 3.25rem); font-size: min(8.35vw, 9.4rem); line-height: 0.95; letter-spacing: -0.06em; white-space: nowrap; }
 
-  .keuze { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem 1.75rem; margin-top: -3.25rem; padding: 1.6rem clamp(1.25rem, 2.5vw, 2.25rem); background: var(--wit); border-radius: var(--hoek); box-shadow: var(--schaduw); }
-  .keuze label { font-size: 1.3rem; font-weight: 660; font-stretch: 112%; letter-spacing: -0.01em; }
-  .keuze select { width: 100%; min-height: 3.25rem; padding: 0.6rem 0.85rem; background: var(--wit); border: 1.5px solid #737a8c; border-radius: var(--hoek); }
+  .schakelaar { position: relative; display: grid; justify-items: center; gap: 0.6rem; font-weight: 500; cursor: pointer; }
+  .schakelaar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .plaat { display: grid; width: 5.75rem; height: 5.75rem; padding: 0.85rem; border-radius: 0.9rem; background: linear-gradient(160deg, #fff, #dfe0e6); box-shadow: 0 1.25rem 2.5rem -0.75rem rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.8); }
+  .wip { border-radius: 0.35rem; box-shadow: inset 0 0 0 1px #c5c7d1; background: linear-gradient(#cfd1da, #fff 55%); transition: background 0.1s; }
+  .schakelaar input:checked + .plaat .wip { background: linear-gradient(#fff 45%, #cfd1da); }
+  .schakelaar input:focus-visible + .plaat { outline: 3px solid var(--wit); outline-offset: 4px; }
+  .schakelaar:active .wip { background: #dcdde4; }
 
-  .intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
-  .intro h2 { max-width: 14ch; }
-  .intro-beeld { position: relative; padding: 0 0 3rem 3rem; }
-  .intro-beeld .foto { aspect-ratio: 5 / 5.6; }
-  .embleem { position: absolute; left: 0; bottom: 0; padding: 14px; background: var(--wit); border-radius: var(--hoek); box-shadow: var(--schaduw); }
+  .zin p { max-width: 19ch; font-size: clamp(2.3rem, 6.4vw, 6.75rem); font-weight: 550; line-height: 1; letter-spacing: -0.055em; }
+  .zin .meer { margin-top: clamp(2rem, 4vw, 4rem); }
 
-  .vlak { background: var(--kast); }
+  .diensten { padding-bottom: var(--sectie); }
+  .diensten h2 { max-width: 12ch; }
 
-  .waarom { display: grid; grid-template-columns: 1fr 1.7fr; gap: 3rem clamp(2.5rem, 7vw, 7rem); }
-  .waarom ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 4vw, 4rem); }
-  .waarom li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 1.1rem; padding-block: 2rem; border-top: 1px solid rgb(255 255 255 / 0.18); }
-  .waarom li :global(.icoon) { width: 2.2rem; height: 2.2rem; color: var(--accent); }
-  .waarom h3 { margin-bottom: 0.45rem; font-size: 1.35rem; }
+  .waarom { position: relative; overflow: hidden; background: var(--merk); }
+  .maan { position: absolute; top: 50%; right: -9vw; width: 58vw; max-width: none; translate: 0 -50%; }
+  .waarom .baan { position: relative; }
+  .waarom h2 { max-width: 7ch; margin-bottom: 1.5rem; font-size: clamp(3rem, 7.6vw, 8rem); line-height: 0.93; letter-spacing: -0.06em; }
+  .waarom ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; width: 46%; margin-top: clamp(3rem, 6vw, 6rem); }
+  .waarom li h3 { margin-bottom: 0.5rem; }
 
-  .hulp { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; padding-block: var(--sectie); }
-  .hulp h2 { margin-bottom: 1.25rem; }
-  aside { position: sticky; top: 7.5rem; padding: 2rem; background: var(--kast); border-top: 4px solid var(--accent); }
-  aside :global(.icoon) { width: 2rem; height: 2rem; color: var(--merk); }
-  aside h3 { margin: 1rem 0 0.5rem; font-size: 1.5rem; }
-  aside p { margin-bottom: 1.5rem; }
+  .hulp { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; padding-bottom: var(--sectie); }
+  .hulp h2 { position: sticky; top: 8rem; max-width: 7ch; }
+  .storing { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin-top: 2rem; padding: 1.6rem 1.75rem; border-radius: var(--hoek-groot); background: var(--kast); color: var(--inkt); font-size: 1.15rem; letter-spacing: -0.015em; text-decoration: none; transition: background 0.3s, color 0.3s; }
+  .storing strong { font-weight: 600; }
+  .storing :global(.icoon) { margin-left: auto; }
+  .storing:hover { background: var(--merk); color: var(--wit); }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hero-tekst > * { animation: op 0.9s var(--kalm) backwards; }
-    .hero-tekst > :nth-child(2) { animation-delay: 0.1s; }
-    .hero-tekst > :nth-child(3) { animation-delay: 0.2s; }
-    .hero-foto :global(img) { animation: uitzoomen 1.8s var(--kalm); }
-    @keyframes op { from { opacity: 0; translate: 0 1.25rem; } }
-    @keyframes uitzoomen { from { scale: 1.06; } }
+    /* Bij binnenkomst: eerst donker, dan springt het licht aan. */
+    .aan { animation: aan 1.5s linear backwards; }
+    @keyframes aan { 0%, 52% { opacity: 0; } 56%, 62% { opacity: 0.55; } 66%, 74% { opacity: 0.12; } 82% { opacity: 1; } }
+    h1, .rij { animation: op 1s var(--kalm) backwards; }
+    .rij { animation-delay: 0.12s; }
+    @keyframes op { from { opacity: 0; translate: 0 3rem; } }
+    @supports (animation-timeline: scroll()) {
+      .hero { margin-top: calc(-1 * var(--kop)); }
+      .zin span { animation: lees linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
+      @keyframes lees { from { color: #c9cad4; } }
+      .maan { animation: maan linear both; animation-timeline: view(); }
+      @keyframes maan { from { transform: translateY(16%); } to { transform: translateY(-16%); } }
+    }
   }
 
   @media (max-width: 60rem) {
-    .hero { min-height: 0; }
-    .hero-foto { inset: 0 0 auto; height: 22rem; }
-    .hero-foto :global(img) { object-position: 58% 40%; }
-    .hero-foto::after { background: linear-gradient(rgb(12 21 56 / 0) 30%, var(--nacht) 97%); }
-    .hero-tekst { padding-block: 15.5rem 5.5rem; }
-    .keuze { grid-template-columns: 1fr; gap: 0.8rem; }
-    .intro, .waarom, .hulp { grid-template-columns: 1fr; }
-    .intro-beeld { padding: 0 0 2rem 1.5rem; }
-    .embleem { width: 110px; height: 110px; padding: 10px; }
-    aside { position: static; }
+    h1 { font-size: clamp(3.1rem, 16.4vw, 8rem); white-space: normal; line-height: 0.9; }
+    .waarom { padding-bottom: 104vw; }
+    .maan { top: auto; bottom: -22vw; right: -18vw; width: 108vw; translate: none; }
+    .waarom ul { width: 100%; }
+    .hulp { grid-template-columns: minmax(0, 1fr); }
+    .hulp h2 { position: static; max-width: none; }
   }
-  @media (max-width: 40rem) { .waarom ul { grid-template-columns: 1fr; } .waarom li { padding-block: 1.5rem; } }
+  @media (max-width: 48rem) {
+    /* De vaste belbalk heeft dezelfde knop. */
+    .knoppen { display: none; }
+    .inhoud { padding-bottom: 6.25rem; }
+  }
+  @media (max-width: 40rem) {
+    .plaat { width: 4.5rem; height: 4.5rem; padding: 0.65rem; }
+    .waarom ul { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
 </style>

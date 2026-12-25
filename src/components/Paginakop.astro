@@ -3,36 +3,29 @@ import Foto from './Foto.astro';
 interface Props { titel: string; intro: string; foto?: string; alt?: string; terug?: { href: string; naam: string } }
 const { titel, intro, foto, alt = '', terug } = Astro.props;
 ---
-<div class:list={['donker', 'paginakop', { met: foto }]}>
-  <div class="tekst">
-    {terug && <a class="terug" href={terug.href}>{terug.naam}</a>}
-    <h1>{titel}</h1>
+<div class="baan paginakop">
+  {terug && <a class="terug" href={terug.href}>{terug.naam}</a>}
+  <h1>{titel}</h1>
+  <div class="onder">
     <p class="groot">{intro}</p>
     <slot />
   </div>
-  {foto && <div class="beeld"><Foto naam={foto} alt={alt} sizes="(max-width: 60rem) 100vw, 50vw" voorrang /></div>}
 </div>
+{foto && <div class="beeld"><Foto naam={foto} alt={alt} voorrang /></div>}
 
 <style>
-  .tekst { padding: clamp(3rem, 6vw, 5.5rem) max(var(--rand), (100vw - 86rem) / 2 + var(--rand)); }
-  .paginakop:not(.met) { margin-bottom: clamp(3rem, 5vw, 4.5rem); }
-  .terug { display: inline-block; padding-block: 0.4rem; margin-bottom: 1rem; }
-  h1 { max-width: 20ch; }
-  .groot { margin-top: 1.25rem; max-width: 46ch; }
-  .tekst > :global(.knop) { margin-top: 2rem; }
-  .met { display: grid; grid-template-columns: 1fr 1fr; min-height: min(38rem, 78dvh); }
-  .met .tekst { align-self: center; padding-right: clamp(2rem, 5vw, 5rem); }
-  .met h1 { font-size: clamp(2.3rem, 3.9vw, 3.75rem); }
-  .beeld { position: relative; overflow: hidden; }
-  .beeld :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .paginakop { padding-block: clamp(3rem, 8vw, 8rem) clamp(2.5rem, 5vw, 5rem); }
+  .terug { display: inline-block; padding-block: 0.4rem; margin-bottom: 1.25rem; color: var(--inkt-zacht); }
+  h1 { max-width: 13ch; }
+  .onder { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem 4rem; margin-top: clamp(1.75rem, 3.5vw, 3.5rem); }
+  .groot { max-width: 40ch; }
+  .beeld { height: clamp(20rem, 52vw, 50rem); margin-inline: var(--rand); overflow: hidden; border-radius: var(--hoek-groot); }
+  .beeld :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media (prefers-reduced-motion: no-preference) {
-    .beeld :global(img) { animation: rust 1.4s var(--kalm); }
-    @keyframes rust { from { scale: 1.06; } }
-  }
-  @media (max-width: 60rem) {
-    .met { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .met h1 { font-size: clamp(1.9rem, 10vw, 2.9rem); }
-    .met .tekst { padding-right: var(--rand); }
-    .beeld { aspect-ratio: 3 / 2; }
+    h1, .onder { animation: op 0.8s var(--kalm) backwards; }
+    .onder { animation-delay: 0.08s; }
+    .beeld { animation: open 1.2s 0.1s var(--kalm) backwards; }
+    @keyframes op { from { opacity: 0; translate: 0 2rem; } }
+    @keyframes open { from { clip-path: inset(18% 10% 0 10% round 2rem); } }
   }
 </style>

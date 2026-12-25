@@ -38,6 +38,8 @@ Vereist Node 22.18 of nieuwer.
 
 ## Fotografie
 
-`meterkast`, `over-ons`, `laadpaal`, `bedrading`, `verlichting` en `storing` zijn met AI gemaakt in Canva. `groepenkast`,
-`zakelijk`, `hero` en de projectfoto's komen van Unsplash. In `hero` is het merk op de handschoen weggewerkt. Geen van de foto's toont werk van D.W. Install. Vervang ze bij
+`meterkast`, `over-ons`, `laadpaal`, `bedrading`, `licht-aan` en `storing` zijn met AI gemaakt in Canva. `licht-uit` is uit
+`licht-aan` berekend: vervang ze altijd samen. `verlichting`, `zakelijk`, `kabel` en de projectfoto's komen van Unsplash.
+In `kabel` is het merk op de handschoen weggewerkt; in `meterkast`, `over-ons` en `storing` zijn de mouwen blauw gemaakt.
+Geen van de foto's toont werk van D.W. Install. Vervang ze bij
 voorkeur door eigen foto's, te beginnen met de hero en de projecten.

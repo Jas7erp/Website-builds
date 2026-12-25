@@ -56,19 +56,21 @@ const { d } = Astro.props;
 
 <style>
   .wanneer { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem clamp(2.5rem, 6vw, 6rem); align-items: start; }
-  .punten { margin-top: 1.75rem; font-size: 1.15rem; }
-  .punten li { padding-block: 1.05rem; border-top: 1px solid var(--lijn); }
-  .oplevert { display: grid; gap: 1.5rem; justify-items: start; padding: clamp(1.75rem, 3vw, 2.5rem); border-top: 4px solid var(--accent); box-shadow: var(--schaduw); }
-  .oplevert h2 { font-size: 1.6rem; }
-  .werk { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--kast); }
-  .kolommen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.25rem; }
-  .kolommen h3 { margin-bottom: 0.5rem; }
+  .punten { margin-top: 1.75rem; font-size: clamp(1.2rem, 1.7vw, 1.55rem); letter-spacing: -0.02em; }
+  .punten li { padding-block: 1.35rem; border-top: 1px solid var(--lijn); }
+  .oplevert { display: grid; gap: 1.5rem; justify-items: start; padding: clamp(1.75rem, 3vw, 3rem); border-radius: var(--hoek-groot); background: var(--merk); color: var(--wit); }
+  .oplevert h2 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+  .oplevert :global(svg) { color: inherit; }
+  .oplevert .vinklijst { font-size: 1.1rem; }
+  .werk { padding-block: var(--sectie); background: var(--kast); }
+  .kolommen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: clamp(2.5rem, 5vw, 5rem); }
+  .kolommen h3 { margin-bottom: 0.75rem; font-size: clamp(1.4rem, 2vw, 1.9rem); }
   .vragen > :global(div) { max-width: 54rem; margin-top: 1rem; }
   .naar { margin-top: 1.5rem; font-weight: 600; }
   .andere { padding-bottom: var(--sectie); }
   .andere h2 { font-size: 1.4rem; margin-bottom: 1rem; }
   .andere ul { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .andere a { display: block; padding: 0.65rem 1.1rem; border: 1.5px solid var(--lijn); border-radius: var(--hoek); color: var(--inkt); font-weight: 500; text-decoration: none; transition: border-color 0.25s, background 0.25s; }
-  .andere a:hover { border-color: var(--merk); background: var(--kast); }
+  .andere a { display: block; padding: 0.75rem 1.35rem; border: 1.5px solid var(--lijn); border-radius: 99rem; color: var(--inkt); font-weight: 500; text-decoration: none; transition: border-color 0.25s, background 0.25s; }
+  .andere a:hover { border-color: var(--inkt); }
   @media (max-width: 60rem) { .wanneer, .kolommen { grid-template-columns: 1fr; } }
 </style>

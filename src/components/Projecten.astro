@@ -1,4 +1,5 @@
 ---
+// Projecten schuiven tijdens het scrollen als platen over elkaar.
 import Foto from './Foto.astro';
 import Icoon from './Icoon.astro';
 import Bevestigen from './Bevestigen.astro';
@@ -8,14 +9,12 @@ const { niveau: Titel = 'h3' } = Astro.props;
 ---
 <ul>
   {projecten.map((p, i) => (
-    <li class="in-beeld">
-      <a href={`/projecten/${p.slug}`}>
-        <div class="foto" style={`view-transition-name: ${p.slug}`}>
-          <Foto naam={p.foto} alt={p.alt} sizes={i % 3 === 0 ? '(max-width: 48rem) 100vw, 86rem' : '(max-width: 48rem) 100vw, 43rem'} />
-        </div>
+    <li style={`--i: ${i}`}>
+      <a class="donker" href={`/projecten/${p.slug}`}>
+        <div class="foto" style={`view-transition-name: ${p.slug}`}><Foto naam={p.foto} alt={p.alt} sizes="max(100vw, 110vh)" /></div>
         <div class="bijschrift">
           <Titel>{p.titel}</Titel>
-          <p>{p.kort} <Bevestigen ok={p.bevestigd} tekst="voorbeeldproject" /></p>
+          <p class="groot">{p.kort} <Bevestigen ok={p.bevestigd} tekst="voorbeeldproject" /></p>
           <span class="pijl"><Icoon naam="pijl" /></span>
         </div>
       </a>
@@ -24,17 +23,15 @@ const { niveau: Titel = 'h3' } = Astro.props;
 </ul>
 
 <style>
-  ul { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1rem, 1.75vw, 1.75rem); }
-  li:nth-child(3n + 1) { grid-column: 1 / -1; }
-  a { position: relative; display: block; height: clamp(20rem, 34vw, 30rem); color: var(--wit); text-decoration: none; }
-  li:nth-child(3n + 1) a { height: clamp(22rem, 46vw, 40rem); }
-  .foto { height: 100%; }
-  .bijschrift { position: absolute; inset: auto 0 0; padding: 6rem 5.5rem 1.75rem clamp(1.25rem, 2.5vw, 2.25rem); border-radius: 0 0 var(--hoek) var(--hoek); background: linear-gradient(transparent, rgb(12 21 56 / 0.72) 45%, rgb(12 21 56 / 0.94)); }
-  h2, h3 { font-size: clamp(1.4rem, 2vw, 1.85rem); margin-bottom: 0.35rem; }
-  .pijl { position: absolute; right: clamp(1.25rem, 2.5vw, 2.25rem); bottom: 1.75rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--hoek); background: var(--accent); color: var(--inkt); transition: translate 0.4s var(--kalm); }
-  a:hover .pijl { translate: 6px 0; }
-  @media (max-width: 48rem) {
-    ul { grid-template-columns: 1fr; }
-    li:nth-child(n) { grid-column: auto; }
-  }
+  ul { display: grid; gap: 1.5rem; }
+  li { position: sticky; top: calc(var(--kop) + 0.75rem + var(--i) * 0.9rem); }
+  a { position: relative; display: block; height: clamp(26rem, 100dvh - var(--kop) - 5rem, 52rem); overflow: hidden; border-radius: var(--hoek-groot); text-decoration: none; isolation: isolate; }
+  .foto { position: absolute; inset: 0; z-index: -1; border-radius: 0; }
+  .bijschrift { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.75rem 2rem; padding: 9rem clamp(1.25rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3rem); background: linear-gradient(transparent, rgb(11 13 26 / 0.55) 40%, rgb(11 13 26 / 0.85)); }
+  h2, h3 { grid-column: 1; font-size: clamp(2rem, 5.2vw, 5rem); line-height: 0.98; letter-spacing: -0.05em; max-width: 14ch; }
+  p { grid-column: 1; }
+  .pijl { grid-area: 1 / 2 / span 2; display: grid; place-items: center; width: clamp(3.5rem, 6vw, 5.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--wit); color: var(--inkt); transition: background 0.3s, color 0.3s, rotate 0.5s var(--kalm); }
+  a:hover .pijl { background: var(--merk); color: var(--wit); rotate: -45deg; }
+  .pijl :global(.icoon) { width: 45%; height: 45%; }
+  @media (max-width: 48rem) { a { height: min(32rem, 76dvh); } }
 </style>

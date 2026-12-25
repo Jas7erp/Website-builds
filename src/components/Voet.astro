@@ -1,5 +1,4 @@
 ---
-import Logo from './Logo.astro';
 import Bevestigen from './Bevestigen.astro';
 import { bedrijf, telLink } from '../data/bedrijf';
 import { diensten } from '../data/diensten';
@@ -7,50 +6,42 @@ const { telefoon, email, kvk, btw, postcode } = bedrijf;
 ---
 <footer class="donker">
   <div class="baan rooster">
-    <div class="stapel">
-      <Logo licht />
-      <address>
-        {bedrijf.straat}<br />{postcode.waarde} {bedrijf.plaats}<br />
-        <a href={telLink}>{telefoon.waarde}</a> <Bevestigen ok={telefoon.bevestigd} /><br />
-        {email.bevestigd ? <a href={`mailto:${email.waarde}`}>{email.waarde}</a> : email.waarde}
-      </address>
-    </div>
+    <address>
+      {bedrijf.straat}<br />{postcode.waarde} {bedrijf.plaats}<br />
+      <a href={telLink}>{telefoon.waarde}</a> <Bevestigen ok={telefoon.bevestigd} /><br />
+      {email.bevestigd ? <a href={`mailto:${email.waarde}`}>{email.waarde}</a> : email.waarde}
+    </address>
     <nav aria-label="Diensten">
-      <h2>Diensten</h2>
       <ul>{diensten.map((d) => <li><a href={`/diensten/${d.slug}`}>{d.titel}</a></li>)}</ul>
     </nav>
     <nav aria-label="Overige pagina's">
-      <h2>D.W. Install</h2>
       <ul>
         <li><a href="/projecten">Projecten</a></li>
         <li><a href="/over-ons">Over ons</a></li>
         <li><a href="/contact">Contact</a></li>
         <li><a href="/stroomstoring">Hulp bij stroomstoring</a></li>
+        <li><a href="/privacy">Privacyverklaring</a></li>
       </ul>
     </nav>
+    <p class="klein zacht">KvK {kvk.waarde} <Bevestigen ok={kvk.bevestigd} /><br />Btw {btw.waarde}</p>
   </div>
-  <div class="baan onder">
-    <span>KvK {kvk.waarde} <Bevestigen ok={kvk.bevestigd} /></span>
-    <span>Btw {btw.waarde}</span>
-    <a href="/privacy">Privacyverklaring</a>
-  </div>
+  <div class="naam" aria-hidden="true">D.W. Install</div>
 </footer>
 
 <style>
-  footer { padding-block: 4.5rem 2rem; }
-  .rooster { display: grid; grid-template-columns: 2fr 1.3fr 1fr; gap: 3rem; }
-  address { font-style: normal; line-height: 1.8; }
-  h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 0.9rem; }
-  li + li { margin-top: 0.15rem; }
+  footer { overflow: hidden; }
+  .rooster { display: grid; grid-template-columns: 1.6fr 1.2fr 1fr auto; gap: 3rem; padding-block: 3rem clamp(3rem, 7vw, 7rem); }
+  .rooster::before { content: ''; grid-column: 1 / -1; height: 1px; background: rgb(255 255 255 / 0.2); }
+  address { font-style: normal; font-size: 1.25rem; line-height: 1.6; letter-spacing: -0.015em; }
   a { text-decoration-color: transparent; transition: text-decoration-color 0.25s; }
-  a:hover, address a, .onder a { text-decoration-color: currentColor; }
-  li a { display: inline-block; padding-block: 0.2rem; }
-
-  .onder { padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 4rem; font-size: 0.92rem; color: #c3cbe4; }
-  .onder a { margin-left: auto; }
-  @media (max-width: 48rem) {
+  a:hover, address a { text-decoration-color: currentColor; }
+  li a { display: inline-block; padding-block: 0.25rem; }
+  .klein { font-size: 0.95rem; }
+  .naam { margin-bottom: -0.17em; font-size: 20.4vw; font-weight: 600; line-height: 0.8; letter-spacing: -0.07em; text-align: center; white-space: nowrap; user-select: none; }
+  .naam { overflow: clip; }
+  @media (max-width: 48rem) { footer { padding-bottom: 5.5rem; } }
+  @media (max-width: 60rem) {
     .rooster { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
-    .rooster > :first-child { grid-column: 1 / -1; }
-    .onder a { margin-left: 0; }
+    address { grid-column: 1 / -1; }
   }
 </style>

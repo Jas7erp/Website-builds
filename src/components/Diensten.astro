@@ -1,0 +1,43 @@
+---
+// Grote dienstenlijst. Wijs een dienst aan en de foto rechts wisselt mee. Werkt zonder JavaScript.
+import Foto from './Foto.astro';
+import Icoon from './Icoon.astro';
+import Bevestigen from './Bevestigen.astro';
+import { diensten } from '../data/diensten';
+---
+<ul>
+  {diensten.map((d) => (
+    <li>
+      <a href={`/diensten/${d.slug}`}>
+        <span class="tekst"><h3>{d.titel}</h3><span class="zacht">{d.kort} <Bevestigen ok={d.bevestigd} tekst="voorstel" /></span></span>
+        <span class="pijl"><Icoon naam="pijl" /></span>
+        <span class="foto"><Foto naam={d.foto} alt="" sizes="(max-width: 60rem) 6rem, 42vw" /></span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { position: relative; padding-right: calc(42% + clamp(2rem, 5vw, 5rem)); }
+  li { border-top: 1px solid var(--lijn); }
+  li:last-child { border-bottom: 1px solid var(--lijn); }
+  a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; padding-block: clamp(1.1rem, 1.75vw, 1.75rem); color: inherit; text-decoration: none; transition: opacity 0.3s; }
+  .tekst { display: grid; gap: 0.5rem; }
+  h3 { font-size: clamp(1.75rem, 3.2vw, 3.1rem); line-height: 1.02; letter-spacing: -0.045em; transition: translate 0.5s var(--kalm), color 0.3s; }
+  .pijl { transition: translate 0.5s var(--kalm); }
+  .pijl :global(.icoon) { width: 2rem; height: 2rem; }
+
+  @media (min-width: 60.01rem) {
+    .foto { position: absolute; inset: 0 0 0 auto; width: 42%; opacity: 0; clip-path: inset(12% 0 0 0 round var(--hoek-groot)); transition: opacity 0.35s, clip-path 0.7s var(--kalm); }
+    li:is(:hover, :focus-within) .foto, ul:not(:has(li:hover, li:focus-within)) li:first-child .foto { opacity: 1; clip-path: inset(0 round var(--hoek-groot)); }
+    ul:has(li:hover) li:not(:hover) a { color: var(--inkt-zacht); }
+    li:hover h3 { translate: 0.75rem 0; color: var(--merk); }
+    li:hover .pijl { translate: -0.5rem 0; color: var(--merk); }
+  }
+  @media (max-width: 60rem) {
+    ul { padding-right: 0; }
+    a { grid-template-columns: minmax(0, 1fr) 6rem; }
+    .foto { aspect-ratio: 1; border-radius: var(--hoek); }
+    .pijl { display: none; }
+  }
+</style>

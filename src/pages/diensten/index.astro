@@ -12,17 +12,17 @@ import { diensten } from '../../data/diensten';
   titel="Diensten: groepenkast, laadpaal, verlichting en meer | D.W. Install"
   omschrijving="Alle werkzaamheden van D.W. Install in Purmerend: groepenkast, stopcontacten en bedrading, verlichting, laadpaal, storing en zakelijke elektra."
 >
-  <Paginakop titel="Alles rond elektra, in huis en op de zaak" intro="Kies waar het om gaat. U leest wat er bij komt kijken en vraagt direct een offerte aan." foto="hero" alt="Hand in werkhandschoen met een gestripte kabel: een bruine, blauwe en groen-gele draad" />
-  <ul>
+  <Paginakop titel="Alles rond elektra" intro="Kies waar het om gaat. U leest wat er bij komt kijken en vraagt direct een offerte aan." />
+  <ul class="baan">
     {diensten.map((d) => (
       <li>
-        <div class="foto onthul"><Foto naam={d.foto} alt={d.alt} sizes="(max-width: 60rem) 100vw, 50vw" /></div>
+        <div class="foto"><Foto naam={d.foto} alt={d.alt} sizes="(max-width: 60rem) 100vw, 50vw" /></div>
         <div class="tekst stapel">
           <h2>{d.titel}</h2>
           <p class="groot">{d.intro} <Bevestigen ok={d.bevestigd} tekst="voorstel" /></p>
           <ul class="vinklijst">{d.voordelen.map((v) => <li><Icoon naam="vink" />{v}</li>)}</ul>
           <div class="links">
-            <Knop href={`/offerte?dienst=${d.slug}`}>Offerte aanvragen<span class="verborgen"> voor {d.titel.toLowerCase()}</span></Knop>
+            <Knop variant="lijn" href={`/offerte?dienst=${d.slug}`}>Offerte aanvragen<span class="verborgen"> voor {d.titel.toLowerCase()}</span></Knop>
             <a class="meer" href={`/diensten/${d.slug}`}>Meer over {d.titel.toLowerCase()} <Icoon naam="pijl" /></a>
           </div>
         </div>
@@ -33,19 +33,16 @@ import { diensten } from '../../data/diensten';
 </Basis>
 
 <style>
-  ul:not(.vinklijst) > li { display: grid; grid-template-columns: 1fr 1fr; }
-  ul:not(.vinklijst) > li:nth-child(even) { background: var(--kast); }
-  ul:not(.vinklijst) > li:nth-child(even) > .foto { order: 1; }
-  .foto { min-height: clamp(28rem, 44vw, 42rem); border-radius: 0; position: relative; }
-  .foto :global(img) { position: absolute; inset: 0; }
-  .tekst { align-self: center; max-width: 43rem; padding: 3.5rem var(--rand) 3.5rem clamp(2rem, 6vw, 6rem); }
-  li:nth-child(even) > .tekst { justify-self: end; width: 100%; padding-inline: var(--rand) clamp(2rem, 6vw, 6rem); }
+  .baan { display: grid; gap: clamp(4rem, 8vw, 8rem); padding-bottom: var(--sectie); }
+  .baan > li { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.75rem, 5vw, 5rem); align-items: center; }
+  .baan > li:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+  .baan > li:nth-child(even) > .foto { order: 1; }
+  .foto { aspect-ratio: 5 / 4; }
+  h2 { font-size: clamp(2.2rem, 4.2vw, 4.1rem); }
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; padding-top: 0.75rem; }
   .verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (max-width: 60rem) {
-    ul:not(.vinklijst) > li { grid-template-columns: 1fr; }
-    ul:not(.vinklijst) > li:nth-child(even) > .foto { order: 0; }
-    .foto { min-height: 0; aspect-ratio: 3 / 2; }
-    li:nth-child(n) > .tekst { padding: 2.25rem var(--rand) 3.25rem; }
+    .baan > li:nth-child(n) { grid-template-columns: minmax(0, 1fr); }
+    .baan > li:nth-child(even) > .foto { order: 0; }
   }
 </style>

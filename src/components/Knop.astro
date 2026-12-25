@@ -8,19 +8,21 @@ const Tag = href ? 'a' : 'button';
 <style>
   .knop {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-    min-height: 3.25rem; padding: 0.75rem 1.4rem;
-    border: 1.5px solid transparent; border-radius: var(--hoek);
-    font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
-    transition: background 0.25s, color 0.25s, border-color 0.25s, translate 0.15s;
+    min-height: 3.4rem; padding: 0.75rem 1.6rem;
+    border: 1.5px solid transparent; border-radius: 99rem;
+    font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, scale 0.2s var(--kalm);
   }
-  .knop:active { translate: 0 1px; }
+  .knop:active { scale: 0.97; }
   .knop :global(.icoon) { transition: translate 0.35s var(--kalm); }
-  .knop:hover :global(.icoon) { translate: 3px 0; }
-  .vol { background: var(--accent); color: var(--inkt); }
-  .vol:hover { background: var(--accent-diep); }
-  .lijn { border-color: var(--inkt); color: var(--inkt); }
+  .knop:hover :global(.icoon) { translate: 4px 0; }
+  .vol { background: var(--merk); color: var(--wit); }
+  .vol:hover { background: var(--merk-diep); }
+  .lijn { border-color: currentColor; color: var(--inkt); }
   .lijn:hover { background: var(--inkt); color: var(--wit); }
-  :global(.donker) .lijn { border-color: rgb(255 255 255 / 0.65); color: var(--wit); }
+  :global(.donker) .vol { background: var(--wit); color: var(--inkt); }
+  :global(.donker) .vol:hover { background: var(--kast-diep); }
+  :global(.donker) .lijn { color: var(--wit); }
   :global(.donker) .lijn:hover { background: var(--wit); color: var(--inkt); }
   .knop:disabled { opacity: 0.6; cursor: progress; }
 </style>

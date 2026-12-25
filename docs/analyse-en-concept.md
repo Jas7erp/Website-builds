@@ -65,9 +65,9 @@ zijn alleen de gepubliceerde teksten gebruikt. We nemen principes over, geen ont
 
 | Bedrijf | Wat werkt | Vertaling naar D.W. Install |
 |---|---|---|
-| Feenstra | Servicebalk boven het menu, "Direct naar", eigen bus en mensen in beeld | Balk met plaats, storingshulp en telefoon. Keuzebalk "Waar gaat het om?" onder de hero |
-| Hoppenbrouwers | Grote foto's met tekst erin, donkerblauw, veel wit | Projecten als grote beelden, wissel tussen wit, lichtgrijs en donkerblauw |
-| Kemkens | Dienstkeuze direct onder de hero, één knopkleur, contact op vaste plekken | Okergeel is alleen voor de belangrijkste actie, offerteknop in kop, hero, dienst en slot |
+| Feenstra | Servicebalk boven het menu, "Direct naar", eigen bus en mensen in beeld | Telefoon en offerte altijd in de kop, storingshulp op de homepage |
+| Hoppenbrouwers | Grote foto's met tekst erin, donkerblauw, veel wit | Projecten als grote beelden, veel wit met één groot blauw vlak |
+| Kemkens | Dienstkeuze direct onder de hero, één knopkleur, contact op vaste plekken | Dienstenlijst hoog op de homepage, één merkkleur, offerteknop in kop, hero, dienst en slot |
 | Unica | Zakelijke toon, projecten als bewijs | Rustige typografie, projecten met een eigen pagina |
 
 **Verschil:** deze bedrijven winnen op schaal (vestigingen, reviews, keurmerken). D.W. Install wint op nabijheid: u
@@ -76,7 +76,7 @@ spreekt de vakman zelf. Cijfers, sterren en keurmerken staan er niet op zolang z
 ## 4. Structuur
 
 ```
-/                   hero, keuzebalk, introductie, groepenkast (diensten), waarom, projecten, werkwijze, vragen, offerte
+/                   hero met lichtschakelaar, introductie, diensten, waarom, projecten, werkwijze, vragen, offerte
 /diensten           overzicht
 /diensten/[dienst]  6 pagina's: uitleg, wanneer nodig, wat we doen, vragen, offerte met dienst vooringevuld
 /projecten          portfolio
@@ -91,33 +91,29 @@ spreekt de vakman zelf. Cijfers, sterren en keurmerken staan er niet op zolang z
 Extra ten opzichte van de opdracht: losse dienstpagina's (vindbaarheid per dienst), stroomstoringshulp, vaste bel- en
 offerteknop op mobiel, veelgestelde vragen, LocalBusiness-gegevens voor zoekmachines en de publicatiecontrole.
 
-## 5. Designconcept: de groepenkast
+## 5. Designconcept: het licht gaat aan
 
-Een groepenkast is het hart van elke elektrische installatie en het visitekaartje van een elektricien: netjes, logisch,
-alles gelabeld. Dat is ook het idee achter de site.
+Een elektricien merk je pas als het licht het doet. De homepage opent met een donkere keuken; dan springt het licht aan.
+De schakelaar in beeld werkt echt, dus bezoekers kunnen het zelf uit- en aandoen.
 
-- **Herkenbaar element.** De diensten staan als groepen in een kast. Een dienst openen zet de schakelaar om. Drie
-  installatiedraden (bruin, blauw, groen-geel) verbinden de stappen van de werkwijze.
+- **Hero.** Twee uitvoeringen van dezelfde foto: `licht-aan.jpg` en `licht-uit.jpg`. De donkere is uit de lichte
+  berekend. De schakelaar is een gewoon aankruisvak, zonder JavaScript.
 - **Logo.** Een huilende wolf voor een maan van horizontale strepen, zoals op de bus en het poloshirt. Het embleem in
-  `src/assets/wolf.svg` is nagetekend van een foto. De letters op de bus zijn deels bedekt en niet nagemaakt: de naam
-  staat in het lettertype van de site.
-- **Kleur.** Wit en donkerblauw, met het blauw van de logoletters voor links en vlakken. Okergeel is het accent, uit de
-  werkkleding op de hero-foto, en is voorbehouden aan de belangrijkste knoppen. Bruin, lichtblauw en groen-geel komen
-  alleen in de installatiedraden voor. Het logoblauw is van een foto geschat.
-- **Typografie.** Archivo, een stevige schreefloze letter. Koppen in de bredere snede, lopende tekst normaal.
-- **Vorm.** Eén kleine afronding (4 px), zoals een inbouwkast. Schaduw alleen waar iets echt boven de pagina ligt: keuzebalk,
-  groepenkast en formulier.
-- **Beweging.** De draden trekken door tijdens het scrollen. Secties komen rustig in beeld, schakelaars klikken om,
-  projectfoto's groeien door naar de detailpagina. Alles staat uit bij `prefers-reduced-motion`.
+  `src/assets/wolf.svg` is nagetekend van een foto. Op de homepage staat het groot op een blauw vlak.
+- **Kleur.** Wit, bijna-zwart en één merkkleur: het blauw van het logo. Geen tweede accentkleur. Het logoblauw is van een
+  foto geschat.
+- **Typografie.** Geist, groot en strak gezet. De koppen dragen de pagina's, niet de kaders.
+- **Vorm.** Foto's en het formulier hebben ruime afrondingen, knoppen zijn rond. Geen kaarten met randen of schaduwen.
+- **Beweging.** De introductiezin kleurt mee met het scrollen, de foto bij de diensten wisselt bij aanwijzen, projecten
+  schuiven als platen over elkaar en de stap in beeld kleurt blauw. Alles staat uit bij `prefers-reduced-motion`.
+  Browsers zonder scrollanimaties tonen de inhoud direct.
 
 | Token | Waarde | Gebruik |
 |---|---|---|
 | `--wit` | `#FFFFFF` | paginavlak |
-| `--kast` | `#F2F4F9` | afwisselende secties |
-| `--nacht` | `#0C1538` | hero, paginakop, voettekst |
-| `--merk` | `#2B369F` | links, offerteblok, logo |
-| `--accent` | `#F9AB1D` | belangrijkste knoppen, iconen op donker |
-| `--bruin`, `--blauw`, `--aarde`, `--geel` | `#7A4A2B`, `#2F7FD0`, `#1D7A48`, `#F0CF1D` | alleen draden |
+| `--kast` | `#F3F3F5` | formulier en rustige vlakken |
+| `--inkt` | `#0B0D1A` | tekst, offerteblok, voettekst |
+| `--merk` | `#2436D9` | knoppen, links, blauw vlak, logo |
 
 ## 6. Techniek
 

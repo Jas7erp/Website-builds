@@ -1,12 +1,10 @@
 ---
 // Embleem nagetekend van de bus, zie src/assets/wolf.svg. De letters zijn het lettertype van de site.
 import wolf from '../assets/wolf.svg?url';
-interface Props { licht?: boolean }
 ---
-<span class:list={['logo', { licht: Astro.props.licht }]}><img src={wolf} alt="" width="50" height="50" />D.W. Install</span>
+<span class="logo"><img src={wolf} alt="" width="44" height="44" />D.W. Install</span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--merk); font-size: 1.3rem; font-weight: 740; font-stretch: 118%; letter-spacing: -0.02em; white-space: nowrap; }
-  .licht { color: var(--wit); }
-  .licht img { background: var(--wit); border-radius: 50%; }
+  .logo { display: inline-flex; align-items: center; gap: 0.65rem; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
+  img { border-radius: 50%; background: var(--wit); }
 </style>

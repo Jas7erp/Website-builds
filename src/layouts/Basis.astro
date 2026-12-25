@@ -1,7 +1,7 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/geist/index.css';
 import '../styles/basis.css';
-import lettertype from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import lettertype from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import Kop from '../components/Kop.astro';
 import Voet from '../components/Voet.astro';
 import Icoon from '../components/Icoon.astro';
@@ -28,14 +28,14 @@ const canoniek = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/i
     <meta property="og:url" content={canoniek} />
     <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0c1538" />
+    <meta name="theme-color" content="#0b0d1a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={lettertype} as="font" type="font/woff2" crossorigin />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
     <a class="sla-over" href="#inhoud">Naar de inhoud</a>
-    {concept && <aside class="concept" aria-label="Conceptversie">Conceptversie. Gestippeld omlijnde gegevens moeten nog door D.W. Install bevestigd worden.</aside>}
+    {concept && <aside class="concept" aria-label="Conceptversie">Concept. Gestippeld is nog te bevestigen.</aside>}
     <Kop />
     <main id="inhoud"><slot /></main>
     <Voet />
@@ -51,11 +51,11 @@ const canoniek = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/i
 <style>
   .sla-over { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 20; padding: 0.75rem 1rem; background: var(--inkt); color: var(--wit); translate: 0 -200%; }
   .sla-over:focus { translate: 0 0; }
-  .concept { padding: 0.4rem var(--rand); background: var(--concept); font-size: 0.88rem; text-align: center; }
+  .concept { padding: 0.35rem var(--rand); background: var(--inkt); color: var(--wit); font-size: 0.85rem; text-align: center; }
   .belbalk { display: none; }
   @media (max-width: 48rem) {
-    .belbalk { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: 1fr 1.4fr; background: var(--accent); padding-bottom: env(safe-area-inset-bottom); }
-    .belbalk a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; color: var(--inkt); font-weight: 600; text-decoration: none; }
-    .belbalk a:first-child { background: var(--nacht); color: var(--wit); }
+    .belbalk { position: fixed; inset: auto 0.75rem max(0.75rem, env(safe-area-inset-bottom)); z-index: 9; display: grid; grid-template-columns: auto 1fr; gap: 0.4rem; padding: 0.4rem; border-radius: 99rem; background: rgb(11 13 26 / 0.86); backdrop-filter: blur(14px); }
+    .belbalk a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding-inline: 1.25rem; border-radius: 99rem; color: var(--wit); font-weight: 500; text-decoration: none; }
+    .belbalk a:last-child { background: var(--wit); color: var(--inkt); }
   }
 </style>

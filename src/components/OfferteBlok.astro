@@ -1,5 +1,4 @@
 ---
-import wolf from '../assets/wolf.svg?url';
 import Knop from './Knop.astro';
 import Icoon from './Icoon.astro';
 import { bedrijf, telLink } from '../data/bedrijf';
@@ -12,26 +11,24 @@ const {
 } = Astro.props;
 const offerteLink = dienst ? `/offerte?dienst=${dienst}` : '/offerte';
 ---
-<section class="blok donker" style={`--wolf: url("${wolf}")`}>
+<section class="blok donker">
   <div class="baan">
-    <h2>{kop}</h2>
-    <p>{tekst}</p>
-    <div class="knoppen">
-      {bellenEerst
-        ? <><Knop href={telLink}><Icoon naam="bellen" />Bel {bedrijf.telefoon.waarde}</Knop><a href="/contact">Of stuur een bericht</a></>
-        : <><Knop href={offerteLink}>Offerte aanvragen <Icoon naam="pijl" /></Knop><a href={telLink}><Icoon naam="bellen" />Of bel {bedrijf.telefoon.waarde}</a></>}
+    <h2 class="in-beeld">{kop}</h2>
+    <div class="rij">
+      <p class="groot">{tekst}</p>
+      <div class="knoppen">
+        {bellenEerst
+          ? <><Knop href={telLink}><Icoon naam="bellen" />Bel {bedrijf.telefoon.waarde}</Knop><Knop href="/contact" variant="lijn">Stuur een bericht</Knop></>
+          : <><Knop href={offerteLink}>Offerte aanvragen <Icoon naam="pijl" /></Knop><Knop href={telLink} variant="lijn"><Icoon naam="bellen" />{bedrijf.telefoon.waarde}</Knop></>}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .blok { position: relative; overflow: hidden; background: var(--merk); padding-block: clamp(4rem, 8vw, 7rem); }
-  /* Embleem uit het logo, half buiten beeld. */
-  .blok::after { content: ''; position: absolute; top: 50%; right: max(-4rem, (100vw - 86rem) / 2); height: 125%; aspect-ratio: 1; translate: 0 -46%; background: #3a46b4; mask: var(--wolf) center / contain no-repeat; pointer-events: none; }
-  .baan { position: relative; z-index: 1; }
-  h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); max-width: 16ch; }
-  p { margin-top: 1.25rem; font-size: 1.2rem; max-width: 46ch; }
-  .knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 2.25rem; }
-  .knoppen > a:last-child { display: inline-flex; align-items: center; gap: 0.5rem; color: inherit; font-weight: 600; }
-  @media (max-width: 60rem) { .blok::after { top: auto; bottom: -7rem; right: -6rem; height: 22rem; translate: none; opacity: 0.55; } }
+  .blok { padding-block: var(--sectie) clamp(3rem, 6vw, 6rem); }
+  h2 { font-size: clamp(3rem, 9.6vw, 10rem); line-height: 0.92; letter-spacing: -0.06em; max-width: 11ch; }
+  .rij { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem 4rem; margin-top: clamp(2rem, 4.5vw, 4.5rem); }
+  p { max-width: 36ch; }
+  .knoppen { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 </style>

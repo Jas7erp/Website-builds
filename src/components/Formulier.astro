@@ -130,32 +130,32 @@ const url = bedrijf.formulierUrl.waarde;
 </script>
 
 <style>
-  form { display: grid; gap: 1.6rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--hoek); box-shadow: var(--schaduw); }
+  form { display: grid; gap: 1.6rem; padding: clamp(1.25rem, 3.5vw, 3rem); background: var(--kast); border-radius: var(--hoek-groot); }
   .val { position: absolute; left: -999rem; }
   .veld { display: grid; gap: 0.45rem; align-content: start; }
   .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.25rem; }
   .twee > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-  label, legend { font-weight: 600; }
+  label, legend { font-weight: 500; }
   label .zacht { font-weight: 400; }
   fieldset { border: 0; padding: 0; min-width: 0; }
   legend { padding: 0; margin-bottom: 0.45rem; }
   .hulp { color: var(--inkt-zacht); font-size: 0.95rem; }
   .klein { font-size: 0.95rem; }
-  .veld :is(input, select, textarea) { width: 100%; min-height: 3.1rem; padding: 0.7rem 0.85rem; background: var(--wit); border: 1.5px solid #737a8c; border-radius: var(--hoek); transition: border-color 0.2s; }
+  .veld :is(input, select, textarea) { width: 100%; min-height: 3.5rem; padding: 0.8rem 1rem; background: var(--wit); border: 1.5px solid #737a8c; border-radius: var(--hoek); transition: border-color 0.2s; }
   .veld :is(input, select, textarea):hover { border-color: var(--inkt); }
   .veld :is(input, select, textarea)[aria-invalid='true'] { border-color: var(--fout); }
   textarea { resize: vertical; }
   .keuzes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .keuzes label { position: relative; cursor: pointer; }
   .keuzes input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .keuzes span { display: block; padding: 0.7rem 1.1rem; border: 1.5px solid #737a8c; border-radius: var(--hoek); font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .keuzes span { display: block; padding: 0.75rem 1.25rem; background: var(--wit); border: 1.5px solid #737a8c; border-radius: 99rem; font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s; }
   .keuzes label:hover span { border-color: var(--inkt); }
   .keuzes :checked + span { background: var(--merk); border-color: var(--merk); color: var(--wit); }
   .keuzes :focus-visible + span { outline: 3px solid var(--merk); outline-offset: 3px; }
   form :global(.fout) { color: var(--fout); font-size: 0.95rem; font-weight: 500; }
   form :global(.fout:empty) { display: none; }
   form > :global(.knop) { justify-self: start; }
-  .status { padding: 1rem 1.15rem; border-left: 4px solid var(--merk); background: var(--kast); font-weight: 500; }
+  .status { padding: 1rem 1.15rem; border: 1.5px solid var(--merk); border-radius: var(--hoek); background: var(--wit); font-weight: 500; }
   .status:empty { display: none; }
   .status[data-soort='mis'] { border-color: var(--fout); }
   @media (max-width: 40rem) { .twee { grid-template-columns: 1fr; } form > :global(.knop) { justify-self: stretch; } }

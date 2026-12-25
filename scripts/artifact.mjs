@@ -46,6 +46,7 @@ function toon(eerste) {
   const wissel = () => {
     paginas.forEach((p) => { p.hidden = p !== doel; });
     document.title = doel.dataset.titel;
+    document.querySelector('header').classList.toggle('over', naam === 'home');
     belbalk.style.display = naam === 'offerte' ? 'none' : '';
     const rubriek = naam.startsWith('dienst-') ? 'diensten' : naam.startsWith('project-') ? 'projecten' : naam;
     document.querySelectorAll('header nav a, #menu nav a').forEach((a) =>
@@ -66,11 +67,6 @@ document.addEventListener('click', (e) => {
   if (a.matches('.sla-over')) { e.preventDefault(); const m = document.getElementById('inhoud'); m.tabIndex = -1; m.focus(); }
   if (a.hash && a.hash === location.hash) scrollTo({ top: 0 });
 });
-document.querySelector('.keuze').addEventListener('submit', (e) => {
-  e.preventDefault();
-  document.getElementById('dienst').value = document.getElementById('start').value;
-  location.hash = 'offerte';
-});
 addEventListener('hashchange', () => toon(false));
 toon(true);`;
 
@@ -86,7 +82,7 @@ writeFileSync('artifact/index.html', `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D.W. Install website</title>
-<meta name="claude:search" content="Conceptwebsite van een elektricien in Purmerend. Bezoekers bekijken diensten, voorbeeldprojecten en een controlelijst bij stroomstoring, en vullen een offerte- of contactformulier in dat nog niets verstuurt. Wit met donkerblauw en okergeel, grote foto's en een huilende wolf als embleem. De diensten staan als groepen in een groepenkast.">
+<meta name="claude:search" content="Conceptwebsite van een elektricien in Purmerend. Bezoekers bekijken diensten, voorbeeldprojecten en een controlelijst bij stroomstoring, en vullen een offerte- of contactformulier in dat nog niets verstuurt. Opent met een donkere keuken waarin het licht aanspringt; bezoekers kunnen het zelf schakelen. Wit met fel blauw, grote letters en foto's, en een huilende wolf als embleem.">
 <style>${om([...stijlen].join('\n'))}
 .pagina[hidden] { display: none; } h1:focus, main:focus { outline: none; }</style>
 </head>

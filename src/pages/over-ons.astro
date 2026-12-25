@@ -9,7 +9,7 @@ import Bevestigen from '../components/Bevestigen.astro';
 import { concept, waarom } from '../data/bedrijf';
 ---
 <Basis titel="Over D.W. Install, elektricien in Purmerend" omschrijving="Maak kennis met D.W. Install aan Yellowstone 30 in Purmerend. Lees waar het bedrijf voor staat en hoe we werken aan de elektra in uw huis of zaak.">
-  <Paginakop titel="Vakwerk zit achter het deurtje" intro="D.W. Install is een installatiebedrijf voor elektra in Purmerend. Het meeste van ons werk ziet u later niet meer. Juist daarom moet het goed zijn." foto="over-ons" alt="Handen van een elektricien aan het werk in een groepenkast" />
+  <Paginakop titel="Vakwerk zit achter het deurtje" intro="D.W. Install is een installatiebedrijf voor elektra in Purmerend. Het meeste van ons werk ziet u later niet meer. Juist daarom moet het goed zijn." foto="kabel" alt="Hand in werkhandschoen met een gestripte kabel: een bruine, blauwe en groen-gele draad" />
 
   <section class="baan sectie visie">
     <h2>Hoe we naar elektra kijken</h2>
@@ -20,7 +20,7 @@ import { concept, waarom } from '../data/bedrijf';
     </div>
   </section>
 
-  <div class="foto band onthul"><Foto naam="bedrading" alt="Twee inbouwdozen met gekleurde draden in een muur tijdens een verbouwing" /></div>
+  <div class="foto band onthul"><Foto naam="over-ons" alt="Handen van een elektricien aan het werk in een groepenkast" /></div>
 
   <section class="staat">
     <div class="baan">
@@ -37,11 +37,11 @@ import { concept, waarom } from '../data/bedrijf';
   .band { height: clamp(18rem, 42vw, 38rem); border-radius: 0; }
   dt :global(.icoon) { width: 2.2rem; height: 2.2rem; margin-bottom: 0.7rem; color: var(--merk); }
   .visie { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem 4rem; }
-  .visie .groot { color: var(--inkt); }
-  .aanvullen { padding: 1rem 1.25rem; border: 1px dashed var(--merk); background: var(--concept); border-radius: var(--hoek); font-size: 1rem; }
-  .staat { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
-  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; margin-top: 2.5rem; }
-  dt { font-size: 1.35rem; font-weight: 660; font-stretch: 112%; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
+  .visie .groot { font-size: clamp(1.35rem, 2.3vw, 2.2rem); line-height: 1.25; letter-spacing: -0.03em; }
+  .aanvullen { padding: 1rem 1.25rem; border: 1px dashed currentColor; border-radius: var(--hoek); font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
+  .staat { padding-top: var(--sectie); }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 5rem) 4rem; margin-top: clamp(2.5rem, 5vw, 5rem); }
+  dt { font-size: clamp(1.5rem, 2.3vw, 2.2rem); font-weight: 550; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.75rem; }
   dd { margin: 0; color: var(--inkt-zacht); max-width: 48ch; }
   @media (max-width: 48rem) { .visie, dl { grid-template-columns: 1fr; } }
 </style>
