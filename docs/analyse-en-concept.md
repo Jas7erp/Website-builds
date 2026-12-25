@@ -26,9 +26,10 @@ adres. Als start wordt zowel 2009 als 2013 genoemd. De website noemt daarom geen
 - Certificeringen of erkenningen
 - Foto's van eigen werk, van de vakman en van de bus
 - Uitgevoerde projecten en klantbeoordelingen
-- Logo en huisstijl
+- Het originele logobestand (nu nagetekend van een foto van de bus)
 
-Een eigen website of beoordelingen zijn niet gevonden.
+Beoordelingen zijn niet gevonden. Op de bus lijkt een webadres te staan dat op `l.nl` eindigt, mogelijk dwinstall.nl.
+Dat is niet te lezen en ook niet via zoeken gevonden.
 
 ### Hoe de website daarmee omgaat
 
@@ -82,8 +83,12 @@ alles gelabeld. Dat is ook het idee achter de site.
 
 - **Herkenbaar element.** De diensten staan als groepen in een kast. Een dienst openen zet de schakelaar om. Drie
   installatiedraden (bruin, blauw, groen-geel) lopen vanuit de hero de pagina in.
-- **Kleur.** Lichtgrijs van schakelkasten (RAL 7035) als basis, diep aardgroen als hoofdkleur, geel alleen als partner
-  daarvan in de aardedraad. Bruin en blauw komen uitsluitend in de draden voor.
+- **Logo.** Een huilende wolf voor een maan van horizontale strepen, zoals op de bus en het poloshirt. Het embleem in
+  `src/assets/wolf.svg` is nagetekend van een foto. De letters op de bus zijn deels bedekt en niet nagemaakt: de naam
+  staat in het lettertype van de site.
+- **Kleur.** Het blauw van de logoletters als hoofdkleur, de donkere inkt van de wolf voor tekst, koel lichtgrijs als
+  basis. Bruin, lichtblauw en groen-geel komen uitsluitend in de installatiedraden voor. De kleuren zijn van een foto
+  geschat, dus de exacte kleurcodes moeten nog van D.W. Install komen.
 - **Typografie.** Archivo, een stevige schreefloze letter. Koppen in de bredere snede, lopende tekst normaal.
 - **Vorm.** Eén kleine afronding (4 px), zoals een inbouwkast. Geen zwevende kaarten met schaduw.
 - **Beweging.** De draden tekenen zich één keer bij het openen. Secties komen rustig in beeld, schakelaars klikken om,
@@ -91,12 +96,11 @@ alles gelabeld. Dat is ook het idee achter de site.
 
 | Token | Waarde | Gebruik |
 |---|---|---|
-| `--kast` | `#E9ECEA` | paginavlak |
-| `--wit` | `#FCFDFC` | panelen |
-| `--inkt` | `#16211C` | tekst |
-| `--aarde` | `#0B5D3B` | hoofdkleur, knoppen |
-| `--geel` | `#F0CF1D` | strepen in de aardedraad |
-| `--bruin` / `--blauw` | `#7A4A2B` / `#2C6FB3` | alleen draden |
+| `--kast` | `#E8EAEE` | paginavlak |
+| `--wit` | `#FCFCFE` | panelen |
+| `--inkt` | `#12162A` | tekst, wolf |
+| `--merk` | `#2B369F` | hoofdkleur, knoppen, maan |
+| `--bruin`, `--blauw`, `--aarde`, `--geel` | `#7A4A2B`, `#2F7FD0`, `#1D7A48`, `#F0CF1D` | alleen draden |
 
 ## 6. Techniek
 

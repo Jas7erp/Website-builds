@@ -27,11 +27,11 @@ import { diensten } from '../data/diensten';
   summary { display: flex; align-items: center; gap: 1.25rem; padding-block: 1rem; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); transition: color 0.25s, translate 0.35s var(--kalm); }
-  summary:hover h3 { color: var(--aarde); translate: 4px 0; }
+  summary:hover h3 { color: var(--merk); translate: 4px 0; }
 
   .schakelaar { position: relative; flex: none; width: 26px; height: 44px; border: 1.5px solid var(--inkt); border-radius: 3px; background: var(--kast); }
   .schakelaar::after { content: ''; position: absolute; inset: 21px 4px 4px; border-radius: 2px; background: var(--inkt); transition: translate 0.22s cubic-bezier(0.6, 0, 0.2, 1.4), background 0.2s; }
-  [open] .schakelaar::after { translate: 0 -17px; background: var(--aarde); }
+  [open] .schakelaar::after { translate: 0 -17px; background: var(--merk); }
 
   .tekst { padding: 0 0 1.5rem calc(26px + 1.25rem); }
   .meer { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }

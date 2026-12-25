@@ -1,14 +1,9 @@
 ---
-// Tijdelijk woordmerk. Vervang door het eigen logo als dat er is.
+// Embleem nagetekend van de bus, zie src/assets/wolf.svg. De letters zijn het lettertype van de site.
+import wolf from '../assets/wolf.svg?url';
 ---
-<span class="logo">
-  <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-    <rect width="32" height="32" rx="4" fill="var(--inkt)" />
-    <g stroke-width="4"><path d="M9 0v32" stroke="#b98058" /><path d="M16 0v32" stroke="#5b9bd8" /><path d="M23 0v32" stroke="#2fa36c" /><path d="M23 0v32" stroke="var(--geel)" stroke-dasharray="4 4" /></g>
-  </svg>
-  D.W. Install
-</span>
+<span class="logo"><img src={wolf} alt="" width="50" height="50" />D.W. Install</span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.7rem; font-size: 1.25rem; font-weight: 720; font-stretch: 116%; letter-spacing: -0.02em; white-space: nowrap; }
+  .logo { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--merk); font-size: 1.3rem; font-weight: 740; font-stretch: 118%; letter-spacing: -0.02em; white-space: nowrap; }
 </style>

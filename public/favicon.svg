@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#16211c"/><g stroke-width="4"><path d="M9 0v32" stroke="#b98058"/><path d="M16 0v32" stroke="#5b9bd8"/><path d="M23 0v32" stroke="#2fa36c"/><path d="M23 0v32" stroke="#f0cf1d" stroke-dasharray="4 4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 904">
+  <!-- Nagetekend van de belettering op de bus. Vervang door het originele logobestand als dat er is. -->
+  <defs>
+    <clipPath id="maan"><circle cx="452" cy="452" r="450"/></clipPath>
+    <path id="wolf" d="M612 194Q648 176 672 206Q680 220 668 246L648 318L642 372Q646 388 676 386Q722 382 762 362Q744 404 716 436Q698 478 695 552Q694 640 674 720Q664 800 690 904L170 904L150 704Q146 640 196 612Q262 616 340 612Q352 590 330 570Q240 552 134 516Q196 486 246 436Q282 398 316 344Q354 282 420 268Q488 262 540 244Q572 222 612 194Z"/>
+    <mask id="rand"><path fill="#fff" d="M0 0h904v904H0z"/><use href="#wolf" stroke="#000" stroke-width="84" stroke-linejoin="round"/></mask>
+  </defs>
+  <circle cx="452" cy="452" r="450" fill="#fcfcfe"/>
+  <g clip-path="url(#maan)">
+    <path mask="url(#rand)" fill="#2b369f" d="M0 0h904v112H0zM0 130h904v52H0zM0 204h904v44H0zM0 274h904v37H0zM0 341h904v31H0zM0 405h904v27H0zM0 467h904v25H0zM0 527h904v25H0zM0 586h904v27H0zM0 645h904v31H0zM0 704h904v40H0zM0 768h904v136H0z"/>
+    <path fill="#12162a" fill-rule="evenodd" d="M612 194Q648 176 672 206Q680 220 668 246L648 318L642 372Q646 388 676 386Q722 382 762 362Q744 404 716 436Q698 478 695 552Q694 640 674 720Q664 800 690 904L170 904L150 704Q146 640 196 612Q262 616 340 612Q352 590 330 570Q240 552 134 516Q196 486 246 436Q282 398 316 344Q354 282 420 268Q488 262 540 244Q572 222 612 194ZM466 286a25 25 0 1 0 1 0ZM290 442Q330 398 364 420Q396 448 388 526Q366 472 340 462Q314 456 290 442ZM432 668Q464 604 510 592Q590 582 624 548Q620 608 572 624Q506 636 474 682Q452 694 432 668Z"/>
+  </g>
+</svg>

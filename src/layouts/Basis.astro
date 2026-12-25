@@ -28,7 +28,7 @@ const canoniek = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/i
     <meta property="og:url" content={canoniek} />
     <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#e9ecea" />
+    <meta name="theme-color" content="#e8eaee" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={lettertype} as="font" type="font/woff2" crossorigin />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')} />}
@@ -54,8 +54,8 @@ const canoniek = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/i
   .concept { padding: 0.4rem var(--rand); background: #fbeea0; font-size: 0.88rem; text-align: center; }
   .belbalk { display: none; }
   @media (max-width: 48rem) {
-    .belbalk { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: 1fr 1.4fr; background: var(--aarde); padding-bottom: env(safe-area-inset-bottom); }
+    .belbalk { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: 1fr 1.4fr; background: var(--merk); padding-bottom: env(safe-area-inset-bottom); }
     .belbalk a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; color: var(--wit); font-weight: 600; text-decoration: none; }
-    .belbalk a:first-child { background: var(--aarde-diep); }
+    .belbalk a:first-child { background: var(--merk-diep); }
   }
 </style>

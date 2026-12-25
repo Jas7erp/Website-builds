@@ -81,7 +81,7 @@ writeFileSync('artifact/index.html', `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D.W. Install website</title>
-<meta name="claude:search" content="Conceptwebsite van een elektricien in Purmerend. Bezoekers bekijken diensten, voorbeeldprojecten en een controlelijst bij stroomstoring, en vullen een offerte- of contactformulier in dat nog niets verstuurt. Lichtgrijs met diepgroen, met de diensten als groepen in een groepenkast.">
+<meta name="claude:search" content="Conceptwebsite van een elektricien in Purmerend. Bezoekers bekijken diensten, voorbeeldprojecten en een controlelijst bij stroomstoring, en vullen een offerte- of contactformulier in dat nog niets verstuurt. Lichtgrijs met blauw en een huilende wolf als embleem, met de diensten als groepen in een groepenkast.">
 <style>${om([...stijlen].join('\n'))}
 .pagina[hidden] { display: none; } h1:focus, main:focus { outline: none; }</style>
 </head>

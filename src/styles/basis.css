@@ -3,17 +3,20 @@
 @view-transition { navigation: auto; }
 
 :root {
-  --kast: #e9ecea;
-  --kast-diep: #d5dad7;
-  --wit: #fcfdfc;
-  --inkt: #16211c;
-  --inkt-zacht: #47544d;
-  --lijn: #bcc4bf;
-  --aarde: #0b5d3b;
-  --aarde-diep: #08452c;
-  --geel: #f0cf1d;
+  --kast: #e8eaee;
+  --kast-diep: #d3d7e0;
+  --wit: #fcfcfe;
+  --inkt: #12162a;
+  --inkt-zacht: #474d61;
+  --lijn: #b8becb;
+  /* Uit het logo: blauw van de letters, inkt van de wolf. */
+  --merk: #2b369f;
+  --merk-diep: #1b2370;
+  /* Alleen voor de installatiedraden. */
   --bruin: #7a4a2b;
-  --blauw: #2c6fb3;
+  --blauw: #2f7fd0;
+  --aarde: #1d7a48;
+  --geel: #f0cf1d;
   --fout: #a3261c;
   --hoek: 4px;
   --rand: clamp(1.25rem, 4vw, 3.5rem);
@@ -41,12 +44,12 @@
   h2 { font-size: clamp(1.85rem, 3.2vw, 2.85rem); }
   h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.008em; }
   p { text-wrap: pretty; max-width: 62ch; }
-  a { color: var(--aarde); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a { color: var(--merk); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
   ul, ol { padding: 0; list-style: none; }
   button, input, select, textarea { font: inherit; color: inherit; }
-  :focus-visible { outline: 3px solid var(--aarde); outline-offset: 3px; border-radius: var(--hoek); }
-  ::selection { background: var(--geel); color: var(--inkt); }
+  :focus-visible { outline: 3px solid var(--merk); outline-offset: 3px; border-radius: var(--hoek); }
+  ::selection { background: var(--merk); color: var(--wit); }
 }
 
 @layer component {
@@ -61,7 +64,7 @@
 
   .vinklijst { display: grid; gap: 0.9rem; }
   .vinklijst li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; }
-  .vinklijst svg { width: 1.4rem; height: 1.4rem; color: var(--aarde); margin-top: 0.15rem; }
+  .vinklijst svg { width: 1.4rem; height: 1.4rem; color: var(--merk); margin-top: 0.15rem; }
 }
 
 /* Rustig in beeld schuiven. Browsers zonder ondersteuning tonen de inhoud direct. */
