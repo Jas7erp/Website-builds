@@ -9,6 +9,7 @@ npm run dev      # lokaal bekijken op http://localhost:4321
 npm test         # bouwt de site, controleert links, metadata en de publicatiecontrole
 npm run check    # typecontrole
 npm run build    # resultaat in dist/
+npm run artifact # voorbeeld als één pagina in artifact/, om in Claude te delen
 ```
 
 Vereist Node 22.18 of nieuwer.

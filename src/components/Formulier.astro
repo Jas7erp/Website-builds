@@ -68,64 +68,65 @@ const url = bedrijf.formulierUrl.waarde;
 <script>
   type Veld = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
-  const form = document.querySelector('form')!;
-  const status = form.querySelector<HTMLElement>('.status')!;
-  const knop = form.querySelector('button')!;
-  const velden = [...form.querySelectorAll<Veld>('[data-fout]')];
-  form.noValidate = true;
+  for (const form of document.querySelectorAll('form')) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const knop = form.querySelector('button')!;
+    const velden = [...form.querySelectorAll<Veld>('[data-fout]')];
+    form.noValidate = true;
 
-  const dienst = new URLSearchParams(location.search).get('dienst');
-  const keuze = form.querySelector<HTMLSelectElement>('#dienst');
-  if (dienst && keuze && [...keuze.options].some((o) => o.value === dienst)) keuze.value = dienst;
+    const dienst = new URLSearchParams(location.search).get('dienst');
+    const keuze = form.querySelector<HTMLSelectElement>('#dienst');
+    if (dienst && keuze && [...keuze.options].some((o) => o.value === dienst)) keuze.value = dienst;
 
-  function controleer(veld: Veld) {
-    const goed = veld.checkValidity() && !(veld.required && !veld.value.trim());
-    const id = `${veld.id}-fout`;
-    let fout = document.getElementById(id);
-    if (!fout) {
-      fout = Object.assign(document.createElement('p'), { id, className: 'fout' });
-      veld.after(fout);
-      veld.setAttribute('aria-describedby', [veld.getAttribute('aria-describedby'), id].filter(Boolean).join(' '));
+    function controleer(veld: Veld) {
+      const goed = veld.checkValidity() && !(veld.required && !veld.value.trim());
+      const id = `${veld.id}-fout`;
+      let fout = document.getElementById(id);
+      if (!fout) {
+        fout = Object.assign(document.createElement('p'), { id, className: 'fout' });
+        veld.after(fout);
+        veld.setAttribute('aria-describedby', [veld.getAttribute('aria-describedby'), id].filter(Boolean).join(' '));
+      }
+      fout.textContent = goed ? '' : veld.dataset.fout!;
+      veld.setAttribute('aria-invalid', String(!goed));
+      return goed;
     }
-    fout.textContent = goed ? '' : veld.dataset.fout!;
-    veld.setAttribute('aria-invalid', String(!goed));
-    return goed;
+
+    // Pas na de eerste fout meekijken tijdens het typen.
+    form.addEventListener('input', (e) => {
+      const veld = e.target as Veld;
+      if (veld.getAttribute('aria-invalid') === 'true') controleer(veld);
+    });
+
+    function meld(tekst: string, soort: 'goed' | 'mis') {
+      status.textContent = tekst;
+      status.dataset.soort = soort;
+      status.focus();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      const fouten = velden.filter((v) => !controleer(v));
+      if (fouten.length) return fouten[0].focus();
+
+      if (!form.hasAttribute('data-verstuurbaar')) {
+        return meld('Alles is goed ingevuld, maar er is niets verzonden: in deze conceptversie is het formulier nog niet gekoppeld.', 'mis');
+      }
+
+      knop.disabled = true;
+      try {
+        const antwoord = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!antwoord.ok) throw new Error(String(antwoord.status));
+        form.reset();
+        meld('Bedankt, uw bericht is verzonden.', 'goed');
+      } catch {
+        meld('Het versturen is niet gelukt. Uw tekst staat er nog. Probeer het opnieuw of bel ons.', 'mis');
+      } finally {
+        knop.disabled = false;
+      }
+    });
   }
-
-  // Pas na de eerste fout meekijken tijdens het typen.
-  form.addEventListener('input', (e) => {
-    const veld = e.target as Veld;
-    if (veld.getAttribute('aria-invalid') === 'true') controleer(veld);
-  });
-
-  function meld(tekst: string, soort: 'goed' | 'mis') {
-    status.textContent = tekst;
-    status.dataset.soort = soort;
-    status.focus();
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    status.textContent = '';
-    const fouten = velden.filter((v) => !controleer(v));
-    if (fouten.length) return fouten[0].focus();
-
-    if (!form.hasAttribute('data-verstuurbaar')) {
-      return meld('Alles is goed ingevuld, maar er is niets verzonden: in deze conceptversie is het formulier nog niet gekoppeld.', 'mis');
-    }
-
-    knop.disabled = true;
-    try {
-      const antwoord = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!antwoord.ok) throw new Error(String(antwoord.status));
-      form.reset();
-      meld('Bedankt, uw bericht is verzonden.', 'goed');
-    } catch {
-      meld('Het versturen is niet gelukt. Uw tekst staat er nog. Probeer het opnieuw of bel ons.', 'mis');
-    } finally {
-      knop.disabled = false;
-    }
-  });
 </script>
 
 <style>

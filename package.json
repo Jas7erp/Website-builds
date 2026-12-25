@@ -7,6 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "artifact": "astro build && node scripts/artifact.mjs",
     "test": "astro build && node --test"
   },
   "dependencies": {
