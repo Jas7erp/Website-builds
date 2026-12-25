@@ -1,0 +1,26 @@
+---
+interface Props { href?: string; variant?: 'vol' | 'lijn' | 'licht' }
+const { href, variant = 'vol' } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class:list={['knop', variant]} href={href} type={href ? undefined : 'submit'}><slot /></Tag>
+
+<style>
+  .knop {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.25rem; padding: 0.75rem 1.4rem;
+    border: 1.5px solid transparent; border-radius: var(--hoek);
+    font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, translate 0.15s;
+  }
+  .knop:active { translate: 0 1px; }
+  .knop :global(.icoon) { transition: translate 0.35s var(--kalm); }
+  .knop:hover :global(.icoon) { translate: 3px 0; }
+  .vol { background: var(--aarde); color: var(--wit); }
+  .vol:hover { background: var(--aarde-diep); }
+  .lijn { border-color: var(--inkt); color: var(--inkt); }
+  .lijn:hover { background: var(--inkt); color: var(--wit); }
+  .licht { background: var(--wit); color: var(--aarde-diep); }
+  .licht:hover { background: var(--geel); color: var(--inkt); }
+  .knop:disabled { opacity: 0.6; cursor: progress; }
+</style>

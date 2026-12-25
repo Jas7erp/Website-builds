@@ -1,0 +1,43 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from '../../components/Paginakop.astro';
+import Foto from '../../components/Foto.astro';
+import Icoon from '../../components/Icoon.astro';
+import Bevestigen from '../../components/Bevestigen.astro';
+import OfferteBlok from '../../components/OfferteBlok.astro';
+import { diensten } from '../../data/diensten';
+---
+<Basis
+  titel="Diensten: groepenkast, laadpaal, verlichting en meer | D.W. Install"
+  omschrijving="Alle werkzaamheden van D.W. Install in Purmerend: groepenkast, stopcontacten en bedrading, verlichting, laadpaal, storing en zakelijke elektra."
+>
+  <Paginakop titel="Alles rond elektra, in huis en op de zaak" intro="Kies waar het om gaat. U leest wat er bij komt kijken en vraagt direct een offerte aan." />
+  <ul class="baan">
+    {diensten.map((d) => (
+      <li class="in-beeld">
+        <a class="kaart" href={`/diensten/${d.slug}`}>
+          <div class="foto"><Foto naam={d.foto} alt={d.alt} sizes="(max-width: 48rem) 100vw, 50vw" /></div>
+          <h2>{d.titel}</h2>
+        </a>
+        <p class="zacht">{d.kort} <Bevestigen ok={d.bevestigd} tekst="voorstel" /></p>
+        <div class="links">
+          <a href={`/diensten/${d.slug}`} aria-label={`Lees meer over ${d.titel.toLowerCase()}`}>Lees meer</a>
+          <a href={`/offerte?dienst=${d.slug}`} aria-label={`Offerte aanvragen voor ${d.titel.toLowerCase()}`}>Offerte aanvragen <Icoon naam="pijl" /></a>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <OfferteBlok kop="Staat uw klus er niet bij?" tekst="Vertel wat u zoekt. U hoort of D.W. Install dat voor u kan doen." />
+</Basis>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4rem 1.75rem; padding-bottom: var(--sectie); }
+  li { grid-column: span 5; }
+  li:nth-child(4n + 1), li:nth-child(4n) { grid-column: span 7; }
+  .kaart { color: inherit; text-decoration: none; }
+  .foto { height: clamp(15rem, 29vw, 26rem); }
+  h2 { margin: 1.3rem 0 0.5rem; font-size: 1.7rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 0.9rem; font-weight: 600; }
+  .links a { display: inline-flex; align-items: center; gap: 0.5rem; padding-block: 0.3rem; }
+  @media (max-width: 48rem) { ul { grid-template-columns: 1fr; gap: 3rem; } li:nth-child(n) { grid-column: auto; } .foto { height: auto; aspect-ratio: 3 / 2; } }
+</style>

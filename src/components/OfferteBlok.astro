@@ -1,0 +1,34 @@
+---
+import Knop from './Knop.astro';
+import Icoon from './Icoon.astro';
+import { bedrijf, telLink } from '../data/bedrijf';
+interface Props { kop?: string; tekst?: string; dienst?: string; bellenEerst?: boolean }
+const {
+  kop = 'Vertel wat er moet gebeuren.',
+  tekst = 'Omschrijf uw klus in een paar zinnen. U krijgt antwoord van D.W. Install zelf.',
+  dienst,
+  bellenEerst = false,
+} = Astro.props;
+const offerteLink = dienst ? `/offerte?dienst=${dienst}` : '/offerte';
+---
+<section class="blok">
+  <div class="baan">
+    <h2>{kop}</h2>
+    <p>{tekst}</p>
+    <div class="knoppen">
+      {bellenEerst
+        ? <><Knop href={telLink} variant="licht"><Icoon naam="bellen" />Bel {bedrijf.telefoon.waarde}</Knop><a href="/contact">Of stuur een bericht</a></>
+        : <><Knop href={offerteLink} variant="licht">Offerte aanvragen <Icoon naam="pijl" /></Knop><a href={telLink}><Icoon naam="bellen" />Of bel {bedrijf.telefoon.waarde}</a></>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .blok { position: relative; background: var(--aarde); color: var(--wit); padding-block: clamp(4rem, 8vw, 7rem); }
+  .blok::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: repeating-linear-gradient(90deg, var(--geel) 0 28px, var(--aarde) 28px 56px); }
+  h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); max-width: 16ch; }
+  p { margin-top: 1.25rem; font-size: 1.2rem; max-width: 46ch; }
+  .knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 2.25rem; }
+  .knoppen > a:last-child { display: inline-flex; align-items: center; gap: 0.5rem; color: inherit; font-weight: 600; }
+  .blok :global(:focus-visible) { outline-color: var(--geel); }
+</style>

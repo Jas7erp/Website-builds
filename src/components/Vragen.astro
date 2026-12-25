@@ -1,0 +1,27 @@
+---
+import Icoon from './Icoon.astro';
+interface Props { vragen: { vraag: string; antwoord: string }[] }
+---
+<div>
+  {Astro.props.vragen.map((v) => (
+    <details>
+      <summary><h3>{v.vraag}</h3><Icoon naam="plus" /></summary>
+      <p class="zacht">{v.antwoord}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  details { border-bottom: 1px solid var(--lijn); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.15rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font-size: 1.12rem; font-stretch: 104%; transition: color 0.25s; }
+  summary:hover h3 { color: var(--aarde); }
+  summary :global(.icoon) { flex: none; color: var(--aarde); transition: rotate 0.35s var(--kalm); }
+  [open] summary :global(.icoon) { rotate: 45deg; }
+  p { padding: 0 2.5rem 1.4rem 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content { height: 0; overflow: hidden; transition: height 0.35s var(--kalm), content-visibility 0.35s allow-discrete; }
+    details[open]::details-content { height: auto; }
+  }
+</style>

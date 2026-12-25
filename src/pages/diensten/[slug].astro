@@ -1,0 +1,75 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Foto from '../../components/Foto.astro';
+import Icoon from '../../components/Icoon.astro';
+import Knop from '../../components/Knop.astro';
+import Vragen from '../../components/Vragen.astro';
+import Bevestigen from '../../components/Bevestigen.astro';
+import OfferteBlok from '../../components/OfferteBlok.astro';
+import { diensten } from '../../data/diensten';
+import { bedrijfSchema } from '../../data/schema';
+
+export const getStaticPaths = () => diensten.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+const { d } = Astro.props;
+---
+<Basis
+  titel={`${d.kop} in Purmerend | D.W. Install`}
+  omschrijving={`${d.kort} D.W. Install in Purmerend. Vraag een offerte aan.`}
+  schema={{ '@type': 'Service', name: d.kop, description: d.kort, areaServed: 'Purmerend', provider: bedrijfSchema }}
+>
+  <div class="baan kop">
+    <div>
+      <a class="terug" href="/diensten">Alle diensten</a>
+      <h1>{d.kop}</h1>
+      <p class="groot">{d.intro} <Bevestigen ok={d.bevestigd} tekst="voorstel" /></p>
+      <Knop href={`/offerte?dienst=${d.slug}`}>Offerte aanvragen <Icoon naam="pijl" /></Knop>
+    </div>
+    <div class="foto"><Foto naam={d.foto} alt={d.alt} sizes="(max-width: 60rem) 100vw, 55vw" voorrang /></div>
+  </div>
+
+  <section class="baan sectie wanneer">
+    <h2>Wanneer is dit iets voor u?</h2>
+    <ul class="vinklijst groot">{d.wanneer.map((w) => <li><Icoon naam="vink" />{w}</li>)}</ul>
+  </section>
+
+  <section class="werk">
+    <div class="baan">
+      <h2>Wat we doen</h2>
+      <div class="kolommen">{d.werk.map((w) => <div class="in-beeld"><h3>{w.titel}</h3><p class="zacht">{w.tekst}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="baan sectie vragen">
+    <h2>Goed om te weten</h2>
+    <Vragen vragen={d.vragen} />
+    {d.slug === 'storing' && <p class="naar"><a href="/stroomstoring">Naar de controlelijst bij stroomstoring</a></p>}
+  </section>
+
+  <nav class="baan andere" aria-label="Andere diensten">
+    <h2>Andere diensten</h2>
+    <ul>{diensten.filter((a) => a !== d).map((a) => <li><a href={`/diensten/${a.slug}`}>{a.titel}</a></li>)}</ul>
+  </nav>
+
+  <OfferteBlok dienst={d.slug} />
+</Basis>
+
+<style>
+  .kop { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 4vw, 3.5rem) 0; }
+  .kop .foto { aspect-ratio: 5 / 4; }
+  .terug { display: inline-block; padding-block: 0.4rem; margin-bottom: 1rem; }
+  h1 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); }
+  .kop .groot { margin-block: 1.25rem 2rem; }
+  .wanneer { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem 4rem; }
+  .wanneer li { color: var(--inkt); }
+  .werk { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--wit); }
+  .kolommen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.25rem; }
+  .kolommen h3 { margin-bottom: 0.5rem; }
+  .vragen > :global(div) { max-width: 54rem; margin-top: 1rem; }
+  .naar { margin-top: 1.5rem; font-weight: 600; }
+  .andere { padding-bottom: var(--sectie); }
+  .andere h2 { font-size: 1.4rem; margin-bottom: 1rem; }
+  .andere ul { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .andere a { display: block; padding: 0.65rem 1.1rem; border: 1.5px solid var(--lijn); border-radius: var(--hoek); color: var(--inkt); font-weight: 500; text-decoration: none; transition: border-color 0.25s, background 0.25s; }
+  .andere a:hover { border-color: var(--aarde); background: var(--wit); }
+  @media (max-width: 60rem) { .kop, .wanneer, .kolommen { grid-template-columns: 1fr; } }
+</style>

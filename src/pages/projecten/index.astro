@@ -1,0 +1,15 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Paginakop from '../../components/Paginakop.astro';
+import Projecten from '../../components/Projecten.astro';
+import OfferteBlok from '../../components/OfferteBlok.astro';
+import { projecten } from '../../data/projecten';
+---
+<Basis titel="Projecten in woningen en bedrijfspanden | D.W. Install" omschrijving="Bekijk elektrawerk van D.W. Install uit Purmerend: verbouwingen, laadpunten en verlichting in woningen en bedrijfspanden.">
+  <Paginakop titel="Projecten" intro="Een indruk van het werk, van de vraag van de klant tot het resultaat." />
+  <div class="baan lijst">
+    {projecten.length ? <Projecten niveau="h2" /> : <p class="groot">Hier komen binnenkort projecten te staan. Bekijk intussen de <a href="/diensten">diensten</a>.</p>}
+  </div>
+  <OfferteBlok kop="Ook zoiets laten doen?" />
+</Basis>
+<style>.lijst { padding-bottom: var(--sectie); }</style>

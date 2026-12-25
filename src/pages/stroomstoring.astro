@@ -1,0 +1,40 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Paginakop from '../components/Paginakop.astro';
+import Icoon from '../components/Icoon.astro';
+import OfferteBlok from '../components/OfferteBlok.astro';
+
+const stappen = [
+  { titel: 'Kijk of de buren ook geen stroom hebben', tekst: 'Is de hele straat donker, dan ligt het aan het net. Bel het landelijke storingsnummer 0800 9009 (gratis, dag en nacht).' },
+  { titel: 'Kijk in de meterkast welke schakelaar omlaag staat', tekst: 'Een kleine schakelaar hoort bij één groep. De bredere schakelaar met een testknop is de aardlekschakelaar en hoort bij meerdere groepen.' },
+  { titel: 'Zet alle groepen uit en de aardlekschakelaar aan', tekst: 'Blijft de aardlekschakelaar niet staan terwijl alle groepen uit zijn? Laat hem dan uit en bel een elektricien.' },
+  { titel: 'Zet de groepen één voor één weer aan', tekst: 'Valt de stroom uit bij een bepaalde groep, dan zit het probleem daar. Laat die groep uit en zet de aardlekschakelaar weer aan. De andere groepen kunt u gebruiken.' },
+  { titel: 'Haal op die groep alle stekkers eruit', tekst: 'Zet de groep opnieuw aan en sluit de apparaten één voor één aan. Valt de stroom uit bij één apparaat, gebruik dat dan niet meer. Valt de groep ook zonder apparaten uit, dan zit het in de installatie.' },
+];
+---
+<Basis titel="Stroomstoring? Dit kunt u zelf controleren | D.W. Install" omschrijving="Geen stroom in huis? Volg deze controlelijst om veilig te achterhalen welke groep of welk apparaat de storing veroorzaakt, en wanneer u moet bellen.">
+  <Paginakop titel="Geen stroom? Controleer dit eerst" intro="Met deze controles vindt u vaak zelf welke groep of welk apparaat de oorzaak is." />
+  <div class="baan">
+    <div class="stop" role="note">
+      <Icoon naam="let_op" />
+      <div>
+        <h2>Niet zelf doen bij brandlucht, vonken, schroeiplekken of water</h2>
+        <p>Raak niets aan en houd afstand. Bel bij brand of direct gevaar 112. Maak de groepenkast nooit open.</p>
+      </div>
+    </div>
+    <ol>
+      {stappen.map((s, i) => <li class="in-beeld"><span aria-hidden="true">{i + 1}</span><div><h2>{s.titel}</h2><p class="zacht">{s.tekst}</p></div></li>)}
+    </ol>
+  </div>
+  <OfferteBlok kop="Komt u er niet uit?" tekst="Vertel welke groep uitvalt en wat u al hebt geprobeerd. Dat scheelt zoekwerk." bellenEerst />
+</Basis>
+
+<style>
+  .stop { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; padding: 1.75rem; background: var(--wit); border: 2px solid var(--fout); border-radius: var(--hoek); }
+  .stop :global(.icoon) { width: 2.2rem; height: 2.2rem; color: var(--fout); }
+  h2 { font-size: 1.35rem; line-height: 1.25; margin-bottom: 0.4rem; }
+  ol { display: grid; gap: 2.5rem; padding-block: 3.5rem var(--sectie); max-width: 50rem; }
+  li { display: grid; grid-template-columns: 3rem 1fr; gap: 1.25rem; }
+  li > span { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--hoek); background: var(--aarde); color: var(--wit); font-weight: 660; font-size: 1.2rem; }
+  @media (max-width: 40rem) { li { grid-template-columns: 2.25rem 1fr; gap: 1rem; } li > span { width: 2.25rem; height: 2.25rem; } }
+</style>

@@ -1,0 +1,32 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Paginakop from '../components/Paginakop.astro';
+import Bevestigen from '../components/Bevestigen.astro';
+import { bedrijf } from '../data/bedrijf';
+const { naam, straat, plaats, postcode, kvk, email, bewaartermijn, formulierVerwerker } = bedrijf;
+---
+<Basis titel="Privacyverklaring | D.W. Install" omschrijving="Lees welke persoonsgegevens D.W. Install verwerkt, waarom, hoelang ze bewaard worden en welke rechten u hebt.">
+  <Paginakop titel="Privacyverklaring" intro="Kort gezegd: we gebruiken uw gegevens om uw vraag te beantwoorden en verder niet." />
+  <div class="baan tekst">
+    <h2>Wie is verantwoordelijk?</h2>
+    <p>{naam}, {straat}, {postcode.waarde} {plaats}, KvK {kvk.waarde}. Vragen over privacy stuurt u naar {email.waarde}. <Bevestigen ok={email.bevestigd} tekst="aanvullen" /></p>
+    <h2>Welke gegevens verwerken we?</h2>
+    <p>Alleen wat u zelf invult: uw naam, e-mailadres en telefoonnummer, bij een offerte ook de postcode, het soort pand en de omschrijving van uw klus.</p>
+    <h2>Waarom mogen we dat?</h2>
+    <p>Bij een offerteaanvraag is dat nodig om op uw verzoek een overeenkomst voor te bereiden. Bij een algemene vraag hebben we een gerechtvaardigd belang: u antwoord kunnen geven.</p>
+    <h2>Hoelang bewaren we ze?</h2>
+    <p>Aanvragen waar geen opdracht uit volgt, bewaren we maximaal {bewaartermijn.waarde}. Bij een opdracht geldt voor de administratie de wettelijke termijn van zeven jaar. <Bevestigen ok={bewaartermijn.bevestigd} /></p>
+    <h2>Met wie delen we ze?</h2>
+    <p>Het formulier wordt technisch verwerkt door {formulierVerwerker.waarde}. We verkopen uw gegevens niet en geven ze niet door aan andere bedrijven, tenzij dat voor uw opdracht nodig is. <Bevestigen ok={formulierVerwerker.bevestigd} tekst="aanvullen" /></p>
+    <h2>Cookies en meetprogramma’s</h2>
+    <p>Deze website plaatst geen cookies en meet geen bezoekersgedrag. Daarom ziet u ook geen cookiemelding. De link naar Google Maps opent pas als u erop klikt.</p>
+    <h2>Uw rechten</h2>
+    <p>U kunt uw gegevens inzien, laten verbeteren, laten verwijderen of laten overdragen. Ook kunt u bezwaar maken of de verwerking laten beperken. Bent u het niet eens met hoe we met uw gegevens omgaan, dan kunt u een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+  </div>
+</Basis>
+
+<style>
+  .tekst { padding-bottom: 2rem; }
+  h2 { font-size: 1.35rem; margin: 2.25rem 0 0.5rem; }
+  h2:first-child { margin-top: 0; }
+</style>

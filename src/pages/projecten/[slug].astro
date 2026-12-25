@@ -1,0 +1,61 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Foto from '../../components/Foto.astro';
+import Icoon from '../../components/Icoon.astro';
+import Bevestigen from '../../components/Bevestigen.astro';
+import OfferteBlok from '../../components/OfferteBlok.astro';
+import { projecten } from '../../data/projecten';
+import { diensten } from '../../data/diensten';
+
+export const getStaticPaths = () =>
+  projecten.map((p, i) => ({ params: { slug: p.slug }, props: { p, volgende: projecten[(i + 1) % projecten.length] } }));
+const { p, volgende } = Astro.props;
+const dienst = diensten.find((d) => d.slug === p.dienst);
+---
+<Basis titel={`${p.titel} | D.W. Install`} omschrijving={`${p.kort} Een project van D.W. Install uit Purmerend.`} indexeren={p.bevestigd}>
+  <div class="baan kop">
+    <a class="terug" href="/projecten">Alle projecten</a>
+    <h1>{p.titel}</h1>
+    <Bevestigen ok={p.bevestigd} tekst="Voorbeeldproject, geen uitgevoerd werk van D.W. Install" />
+  </div>
+  <div class="foto groot-beeld" style={`view-transition-name: ${p.slug}`}><Foto naam={p.foto} alt={p.alt} voorrang /></div>
+
+  <div class="baan sectie verhaal">
+    <dl>
+      <div><dt>Pand</dt><dd>{p.pand}</dd></div>
+      {dienst && <div><dt>Dienst</dt><dd><a href={`/diensten/${dienst.slug}`}>{dienst.titel}</a></dd></div>}
+    </dl>
+    <div>
+      <h2>De situatie</h2>
+      <p>{p.situatie}</p>
+      <h2>Het werk</h2>
+      <ul class="vinklijst">{p.uitvoering.map((u) => <li><Icoon naam="vink" />{u}</li>)}</ul>
+    </div>
+  </div>
+
+  {volgende !== p && (
+    <a class="baan volgende" href={`/projecten/${volgende.slug}`}>
+      <span class="zacht">Volgend project</span>
+      <strong>{volgende.titel} <Icoon naam="pijl" /></strong>
+    </a>
+  )}
+  <OfferteBlok kop="Ook zoiets laten doen?" dienst={dienst?.slug} />
+</Basis>
+
+<style>
+  .kop { padding-block: clamp(2rem, 4vw, 3.5rem) 2.5rem; }
+  .terug { display: inline-block; padding-block: 0.4rem; margin-bottom: 1rem; }
+  h1 { max-width: 22ch; margin-bottom: 1rem; }
+  .groot-beeld { width: calc(min(100%, 86rem) - 2 * var(--rand)); margin-inline: auto; aspect-ratio: 16 / 8.5; }
+  .verhaal { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem 4rem; }
+  dl { display: grid; gap: 1.25rem; align-content: start; }
+  dt { color: var(--inkt-zacht); }
+  dd { margin: 0; font-size: 1.15rem; font-weight: 600; }
+  h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+  p + h2 { margin-top: 2.5rem; }
+  .volgende { display: block; padding-bottom: var(--sectie); color: inherit; text-decoration: none; }
+  .volgende strong { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.4rem; font-size: clamp(1.5rem, 3vw, 2.4rem); font-stretch: 112%; letter-spacing: -0.015em; line-height: 1.15; }
+  .volgende :global(.icoon) { width: 1em; height: 1em; flex: none; transition: translate 0.4s var(--kalm); }
+  .volgende:hover :global(.icoon) { translate: 8px 0; }
+  @media (max-width: 48rem) { .verhaal { grid-template-columns: 1fr; } .groot-beeld { width: 100%; border-radius: 0; aspect-ratio: 4 / 3; } }
+</style>

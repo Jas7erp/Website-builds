@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/basis.css';
+import lettertype from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import Icoon from '../components/Icoon.astro';
+import { bedrijf, concept, telLink } from '../data/bedrijf';
+
+interface Props { titel: string; omschrijving: string; schema?: object; belbalk?: boolean; indexeren?: boolean }
+const { titel, omschrijving, schema, belbalk = true, indexeren = true } = Astro.props;
+const canoniek = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/'), Astro.site);
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel}</title>
+    <meta name="description" content={omschrijving} />
+    <link rel="canonical" href={canoniek} />
+    {(concept || !indexeren) && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content={bedrijf.naam} />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={omschrijving} />
+    <meta property="og:url" content={canoniek} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#e9ecea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={lettertype} as="font" type="font/woff2" crossorigin />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <a class="sla-over" href="#inhoud">Naar de inhoud</a>
+    {concept && <aside class="concept" aria-label="Conceptversie">Conceptversie. Geel gemarkeerde gegevens moeten nog door D.W. Install bevestigd worden.</aside>}
+    <Kop />
+    <main id="inhoud"><slot /></main>
+    <Voet />
+    {belbalk && (
+      <nav class="belbalk" aria-label="Snel contact">
+        <a href={telLink}><Icoon naam="bellen" />Bellen</a>
+        <a href="/offerte">Offerte aanvragen</a>
+      </nav>
+    )}
+  </body>
+</html>
+
+<style>
+  .sla-over { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 20; padding: 0.75rem 1rem; background: var(--inkt); color: var(--wit); translate: 0 -200%; }
+  .sla-over:focus { translate: 0 0; }
+  .concept { padding: 0.4rem var(--rand); background: #fbeea0; font-size: 0.88rem; text-align: center; }
+  .belbalk { display: none; }
+  @media (max-width: 48rem) {
+    .belbalk { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: 1fr 1.4fr; background: var(--aarde); padding-bottom: env(safe-area-inset-bottom); }
+    .belbalk a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; color: var(--wit); font-weight: 600; text-decoration: none; }
+    .belbalk a:first-child { background: var(--aarde-diep); }
+  }
+</style>

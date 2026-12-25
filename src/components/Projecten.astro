@@ -1,0 +1,36 @@
+---
+import Foto from './Foto.astro';
+import Bevestigen from './Bevestigen.astro';
+import { projecten } from '../data/projecten';
+interface Props { niveau?: 'h2' | 'h3' }
+const { niveau: Titel = 'h3' } = Astro.props;
+---
+<ul>
+  {projecten.map((p, i) => (
+    <li class="in-beeld">
+      <a href={`/projecten/${p.slug}`}>
+        <div class="foto" style={`view-transition-name: ${p.slug}`}>
+          <Foto naam={p.foto} alt={p.alt} sizes={i % 3 === 0 ? '(max-width: 48rem) 100vw, 86rem' : '(max-width: 48rem) 100vw, 43rem'} />
+        </div>
+        <Titel>{p.titel}</Titel>
+        <p class="zacht">{p.kort}</p>
+        <Bevestigen ok={p.bevestigd} tekst="voorbeeldproject" />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3.5rem 1.75rem; }
+  li:nth-child(3n + 1) { grid-column: 1 / -1; }
+  li:nth-child(3n + 1) .foto { aspect-ratio: 2 / 1; }
+  .foto { height: clamp(16rem, 30vw, 27rem); margin-bottom: 1.2rem; }
+  li:nth-child(3n + 1) .foto { height: auto; }
+  a { display: block; color: inherit; text-decoration: none; }
+  h2, h3 { font-size: 1.4rem; margin-bottom: 0.3rem; text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: 0.2em; transition: text-decoration-color 0.3s; }
+  a:hover :is(h2, h3) { text-decoration-color: var(--aarde); }
+  @media (max-width: 48rem) {
+    ul { grid-template-columns: 1fr; gap: 2.75rem; }
+    li .foto, li:nth-child(3n + 1) .foto { height: auto; aspect-ratio: 3 / 2; }
+  }
+</style>

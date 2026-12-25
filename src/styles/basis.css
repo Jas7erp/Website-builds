@@ -1,0 +1,82 @@
+@layer basis, component;
+
+@view-transition { navigation: auto; }
+
+:root {
+  --kast: #e9ecea;
+  --kast-diep: #d5dad7;
+  --wit: #fcfdfc;
+  --inkt: #16211c;
+  --inkt-zacht: #47544d;
+  --lijn: #bcc4bf;
+  --aarde: #0b5d3b;
+  --aarde-diep: #08452c;
+  --geel: #f0cf1d;
+  --bruin: #7a4a2b;
+  --blauw: #2c6fb3;
+  --fout: #a3261c;
+  --hoek: 4px;
+  --rand: clamp(1.25rem, 4vw, 3.5rem);
+  --sectie: clamp(4.5rem, 9vw, 8rem);
+  --kalm: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+}
+
+@layer basis {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--kast);
+    color: var(--inkt);
+    font: 400 1.0625rem/1.6 'Archivo Variable', system-ui, sans-serif;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  img { height: auto; }
+  h1, h2, h3 { font-stretch: 112%; font-weight: 660; line-height: 1.08; letter-spacing: -0.018em; text-wrap: balance; }
+  h1 { font-size: clamp(2.3rem, 4.5vw, 4rem); }
+  h2 { font-size: clamp(1.85rem, 3.2vw, 2.85rem); }
+  h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.008em; }
+  p { text-wrap: pretty; max-width: 62ch; }
+  a { color: var(--aarde); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  ul, ol { padding: 0; list-style: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--aarde); outline-offset: 3px; border-radius: var(--hoek); }
+  ::selection { background: var(--geel); color: var(--inkt); }
+}
+
+@layer component {
+  .baan { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: var(--rand); }
+  .sectie { padding-block: var(--sectie); }
+  .groot { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--inkt-zacht); }
+  .zacht { color: var(--inkt-zacht); }
+  .stapel > * + * { margin-top: 1.25rem; }
+  .foto { overflow: hidden; border-radius: var(--hoek); background: var(--kast-diep); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--kalm); }
+  a:hover .foto img { scale: 1.035; }
+
+  .vinklijst { display: grid; gap: 0.9rem; }
+  .vinklijst li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; }
+  .vinklijst svg { width: 1.4rem; height: 1.4rem; color: var(--aarde); margin-top: 0.15rem; }
+}
+
+/* Rustig in beeld schuiven. Browsers zonder ondersteuning tonen de inhoud direct. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .in-beeld {
+      animation: in-beeld linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 22rem);
+    }
+  }
+  @keyframes in-beeld { from { opacity: 0; translate: 0 2rem; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

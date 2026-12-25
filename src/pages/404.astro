@@ -1,0 +1,10 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Paginakop from '../components/Paginakop.astro';
+import Knop from '../components/Knop.astro';
+---
+<Basis titel="Pagina niet gevonden | D.W. Install" omschrijving="Deze pagina bestaat niet of is verplaatst." indexeren={false}>
+  <Paginakop titel="Deze pagina is er niet" intro="De link klopt niet meer of het adres is verkeerd getypt." />
+  <div class="baan knoppen"><Knop href="/">Naar de homepage</Knop><Knop href="/diensten" variant="lijn">Bekijk diensten</Knop></div>
+</Basis>
+<style>.knoppen { display: flex; flex-wrap: wrap; gap: 0.8rem; padding-bottom: 4rem; }</style>

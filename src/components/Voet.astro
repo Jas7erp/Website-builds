@@ -1,0 +1,55 @@
+---
+import Logo from './Logo.astro';
+import Bevestigen from './Bevestigen.astro';
+import { bedrijf, telLink } from '../data/bedrijf';
+import { diensten } from '../data/diensten';
+const { telefoon, email, kvk, btw, postcode } = bedrijf;
+---
+<footer>
+  <div class="baan rooster">
+    <div class="stapel">
+      <Logo />
+      <address>
+        {bedrijf.straat}<br />{postcode.waarde} {bedrijf.plaats}<br />
+        <a href={telLink}>{telefoon.waarde}</a> <Bevestigen ok={telefoon.bevestigd} /><br />
+        {email.bevestigd ? <a href={`mailto:${email.waarde}`}>{email.waarde}</a> : email.waarde}
+      </address>
+    </div>
+    <nav aria-label="Diensten">
+      <h2>Diensten</h2>
+      <ul>{diensten.map((d) => <li><a href={`/diensten/${d.slug}`}>{d.titel}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Overige pagina's">
+      <h2>D.W. Install</h2>
+      <ul>
+        <li><a href="/projecten">Projecten</a></li>
+        <li><a href="/over-ons">Over ons</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/stroomstoring">Hulp bij stroomstoring</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="baan onder">
+    <span>KvK {kvk.waarde} <Bevestigen ok={kvk.bevestigd} /></span>
+    <span>Btw {btw.waarde}</span>
+    <a href="/privacy">Privacyverklaring</a>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block: 4.5rem 2rem; }
+  .rooster { display: grid; grid-template-columns: 2fr 1.3fr 1fr; gap: 3rem; }
+  address { font-style: normal; line-height: 1.8; }
+  h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 0.9rem; }
+  li + li { margin-top: 0.15rem; }
+  a { color: inherit; text-decoration-color: transparent; transition: text-decoration-color 0.25s; }
+  a:hover, address a, .onder a { text-decoration-color: currentColor; }
+  li a { display: inline-block; padding-block: 0.2rem; }
+  .onder { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 4rem; font-size: 0.92rem; color: var(--inkt-zacht); }
+  .onder a { margin-left: auto; }
+  @media (max-width: 48rem) {
+    .rooster { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
+    .rooster > :first-child { grid-column: 1 / -1; }
+    .onder a { margin-left: 0; }
+  }
+</style>

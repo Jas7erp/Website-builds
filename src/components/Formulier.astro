@@ -1,0 +1,161 @@
+---
+import Knop from './Knop.astro';
+import { bedrijf, concept } from '../data/bedrijf';
+import { diensten } from '../data/diensten';
+interface Props { soort: 'offerte' | 'contact' }
+const { soort } = Astro.props;
+const offerte = soort === 'offerte';
+const url = bedrijf.formulierUrl.waarde;
+---
+<form method="post" action={url || undefined} enctype="multipart/form-data" data-verstuurbaar={url ? '' : undefined}>
+  <input type="hidden" name="soort" value={soort} />
+  <div class="val" aria-hidden="true"><label>Laat dit veld leeg <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+  {offerte && (
+    <>
+      <div class="veld">
+        <label for="dienst">Waar gaat het om?</label>
+        <select id="dienst" name="dienst" required data-fout="Kies een onderwerp.">
+          <option value="">Maak een keuze</option>
+          {diensten.map((d) => <option value={d.slug}>{d.titel}</option>)}
+          <option value="anders">Iets anders</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Om wat voor pand gaat het?</legend>
+        <div class="keuzes">
+          {['Koopwoning', 'Huurwoning', 'Bedrijfspand'].map((p, i) => (
+            <label><input type="radio" name="pand" value={p} checked={i === 0} /><span>{p}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    </>
+  )}
+
+  <div class="veld">
+    <label for="bericht">{offerte ? 'Wat moet er gebeuren?' : 'Uw vraag'}</label>
+    {offerte && <p class="hulp" id="bericht-hulp">Bijvoorbeeld: wat is er nu, wat wilt u, en wanneer moet het klaar zijn?</p>}
+    <textarea id="bericht" name="bericht" rows="6" required maxlength="4000" aria-describedby={offerte ? 'bericht-hulp' : undefined} data-fout="Beschrijf in een paar woorden waar het om gaat."></textarea>
+  </div>
+
+  <div class="twee">
+    <div class="veld">
+      <label for="naam">Naam</label>
+      <input id="naam" name="naam" autocomplete="name" required maxlength="120" data-fout="Vul uw naam in." />
+    </div>
+    <div class="veld">
+      <label for="telefoon">Telefoonnummer {!offerte && <span class="zacht">(niet verplicht)</span>}</label>
+      <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" required={offerte} pattern="[0-9+\(\) \-]{10,18}" data-fout="Vul een telefoonnummer in van minstens 10 cijfers." />
+    </div>
+    <div class="veld">
+      <label for="email">E-mailadres</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" data-fout="Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl." />
+    </div>
+    {offerte && (
+      <div class="veld">
+        <label for="postcode">Postcode van de klus</label>
+        <input id="postcode" name="postcode" autocomplete="postal-code" required pattern="\s*[1-9][0-9]{3}\s?[A-Za-z]{2}\s*" data-fout="Vul een postcode in, zoals 1448 AB." />
+      </div>
+    )}
+  </div>
+
+  <p class="zacht klein">We gebruiken uw gegevens alleen om uw aanvraag te beantwoorden. Lees de <a href="/privacy">privacyverklaring</a>.</p>
+  <Knop>{offerte ? 'Aanvraag versturen' : 'Bericht versturen'}</Knop>
+  <p class="status" role="status" tabindex="-1"></p>
+  {concept && !url && <noscript><p>Conceptversie: het formulier is nog niet gekoppeld.</p></noscript>}
+</form>
+
+<script>
+  type Veld = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  const form = document.querySelector('form')!;
+  const status = form.querySelector<HTMLElement>('.status')!;
+  const knop = form.querySelector('button')!;
+  const velden = [...form.querySelectorAll<Veld>('[data-fout]')];
+  form.noValidate = true;
+
+  const dienst = new URLSearchParams(location.search).get('dienst');
+  const keuze = form.querySelector<HTMLSelectElement>('#dienst');
+  if (dienst && keuze && [...keuze.options].some((o) => o.value === dienst)) keuze.value = dienst;
+
+  function controleer(veld: Veld) {
+    const goed = veld.checkValidity() && !(veld.required && !veld.value.trim());
+    const id = `${veld.id}-fout`;
+    let fout = document.getElementById(id);
+    if (!fout) {
+      fout = Object.assign(document.createElement('p'), { id, className: 'fout' });
+      veld.after(fout);
+      veld.setAttribute('aria-describedby', [veld.getAttribute('aria-describedby'), id].filter(Boolean).join(' '));
+    }
+    fout.textContent = goed ? '' : veld.dataset.fout!;
+    veld.setAttribute('aria-invalid', String(!goed));
+    return goed;
+  }
+
+  // Pas na de eerste fout meekijken tijdens het typen.
+  form.addEventListener('input', (e) => {
+    const veld = e.target as Veld;
+    if (veld.getAttribute('aria-invalid') === 'true') controleer(veld);
+  });
+
+  function meld(tekst: string, soort: 'goed' | 'mis') {
+    status.textContent = tekst;
+    status.dataset.soort = soort;
+    status.focus();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.textContent = '';
+    const fouten = velden.filter((v) => !controleer(v));
+    if (fouten.length) return fouten[0].focus();
+
+    if (!form.hasAttribute('data-verstuurbaar')) {
+      return meld('Alles is goed ingevuld, maar er is niets verzonden: in deze conceptversie is het formulier nog niet gekoppeld.', 'mis');
+    }
+
+    knop.disabled = true;
+    try {
+      const antwoord = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!antwoord.ok) throw new Error(String(antwoord.status));
+      form.reset();
+      meld('Bedankt, uw bericht is verzonden.', 'goed');
+    } catch {
+      meld('Het versturen is niet gelukt. Uw tekst staat er nog. Probeer het opnieuw of bel ons.', 'mis');
+    } finally {
+      knop.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  form { display: grid; gap: 1.6rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--hoek); }
+  .val { position: absolute; left: -999rem; }
+  .veld { display: grid; gap: 0.45rem; align-content: start; }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.25rem; }
+  .twee > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  label, legend { font-weight: 600; }
+  label .zacht { font-weight: 400; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 0.45rem; }
+  .hulp { color: var(--inkt-zacht); font-size: 0.95rem; }
+  .klein { font-size: 0.95rem; }
+  .veld :is(input, select, textarea) { width: 100%; min-height: 3.1rem; padding: 0.7rem 0.85rem; background: var(--wit); border: 1.5px solid #75827b; border-radius: var(--hoek); transition: border-color 0.2s; }
+  .veld :is(input, select, textarea):hover { border-color: var(--inkt); }
+  .veld :is(input, select, textarea)[aria-invalid='true'] { border-color: var(--fout); }
+  textarea { resize: vertical; }
+  .keuzes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .keuzes label { position: relative; cursor: pointer; }
+  .keuzes input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .keuzes span { display: block; padding: 0.7rem 1.1rem; border: 1.5px solid #75827b; border-radius: var(--hoek); font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .keuzes label:hover span { border-color: var(--inkt); }
+  .keuzes :checked + span { background: var(--aarde); border-color: var(--aarde); color: var(--wit); }
+  .keuzes :focus-visible + span { outline: 3px solid var(--aarde); outline-offset: 3px; }
+  form :global(.fout) { color: var(--fout); font-size: 0.95rem; font-weight: 500; }
+  form :global(.fout:empty) { display: none; }
+  form > :global(.knop) { justify-self: start; }
+  .status { padding: 1rem 1.15rem; border-left: 4px solid var(--aarde); background: var(--kast); font-weight: 500; }
+  .status:empty { display: none; }
+  .status[data-soort='mis'] { border-color: var(--fout); }
+  @media (max-width: 40rem) { .twee { grid-template-columns: 1fr; } form > :global(.knop) { justify-self: stretch; } }
+</style>

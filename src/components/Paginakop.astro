@@ -1,0 +1,13 @@
+---
+interface Props { titel: string; intro: string }
+---
+<div class="baan paginakop">
+  <h1>{Astro.props.titel}</h1>
+  <p class="groot">{Astro.props.intro}</p>
+</div>
+
+<style>
+  .paginakop { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 4rem); }
+  h1 { max-width: 20ch; }
+  p { margin-top: 1.25rem; max-width: 50ch; }
+</style>

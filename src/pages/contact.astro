@@ -1,0 +1,45 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Paginakop from '../components/Paginakop.astro';
+import Formulier from '../components/Formulier.astro';
+import Icoon from '../components/Icoon.astro';
+import Bevestigen from '../components/Bevestigen.astro';
+import { bedrijf, telLink } from '../data/bedrijf';
+import { bedrijfSchema } from '../data/schema';
+const { telefoon, email, bereikbaarheid, postcode, straat, plaats } = bedrijf;
+const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${straat}, ${plaats}`)}`;
+---
+<Basis titel="Contact met D.W. Install in Purmerend" omschrijving="Bel, mail of stuur een bericht naar D.W. Install, Yellowstone 30 in Purmerend. Voor vragen, storingen en offertes." schema={bedrijfSchema}>
+  <Paginakop titel="Contact" intro="Een korte vraag of een plan dat u wilt bespreken? Bel of stuur een bericht." />
+  <div class="baan rooster">
+    <div>
+      <dl>
+        <div><dt><Icoon naam="bellen" />Telefoon</dt><dd><a href={telLink}>{telefoon.waarde}</a> <Bevestigen ok={telefoon.bevestigd} /></dd></div>
+        <div><dt><Icoon naam="mail" />E-mail</dt><dd>{email.bevestigd ? <a href={`mailto:${email.waarde}`}>{email.waarde}</a> : email.waarde} <Bevestigen ok={email.bevestigd} tekst="ontbreekt" /></dd></div>
+        <div><dt><Icoon naam="plaats" />Adres</dt><dd>{straat}<br />{postcode.waarde} {plaats} <Bevestigen ok={postcode.bevestigd} /><br /><a class="route" href={route} target="_blank" rel="noopener">Plan uw route in Google Maps</a></dd></div>
+        <div><dt><Icoon naam="klok" />Bereikbaar</dt><dd>{bereikbaarheid.waarde} <Bevestigen ok={bereikbaarheid.bevestigd} tekst="ontbreekt" /></dd></div>
+      </dl>
+      <div class="tip">
+        <h2>Weet u al wat er moet gebeuren?</h2>
+        <p>Met het offerteformulier kunt u uw klus direct goed omschrijven. <a href="/offerte">Offerte aanvragen</a></p>
+      </div>
+    </div>
+    <div>
+      <h2 class="formkop">Stuur een bericht</h2>
+      <Formulier soort="contact" />
+    </div>
+  </div>
+</Basis>
+
+<style>
+  .rooster { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(2.5rem, 6vw, 6rem); padding-bottom: 2rem; }
+  dl { display: grid; gap: 1.9rem; }
+  dt { display: flex; align-items: center; gap: 0.6rem; color: var(--inkt-zacht); }
+  dt :global(.icoon) { color: var(--aarde); }
+  dd { margin: 0.25rem 0 0 calc(22px + 0.6rem); font-size: 1.25rem; font-weight: 600; }
+  .route { font-size: 1rem; }
+  .tip { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--lijn); }
+  .tip h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .formkop { font-size: 1.6rem; margin-bottom: 1.1rem; }
+  @media (max-width: 60rem) { .rooster { grid-template-columns: 1fr; } }
+</style>

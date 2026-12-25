@@ -1,0 +1,45 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Paginakop from '../components/Paginakop.astro';
+import Foto from '../components/Foto.astro';
+import Werkwijze from '../components/Werkwijze.astro';
+import OfferteBlok from '../components/OfferteBlok.astro';
+import Bevestigen from '../components/Bevestigen.astro';
+import { concept, waarom } from '../data/bedrijf';
+---
+<Basis titel="Over D.W. Install, elektricien in Purmerend" omschrijving="Maak kennis met D.W. Install aan Yellowstone 30 in Purmerend. Lees waar het bedrijf voor staat en hoe we werken aan de elektra in uw huis of zaak.">
+  <Paginakop titel="Vakwerk zit achter het deurtje" intro="D.W. Install is een installatiebedrijf voor elektra in Purmerend. Het meeste van ons werk ziet u later niet meer. Juist daarom moet het goed zijn." />
+
+  <div class="baan"><div class="foto beeld"><Foto naam="over-ons" alt="Handen van een elektricien aan het werk in een groepenkast" sizes="(max-width: 86rem) 100vw, 86rem" voorrang /></div></div>
+
+  <section class="baan sectie visie">
+    <h2>Hoe we naar elektra kijken</h2>
+    <div class="stapel groot">
+      <p>Een installatie gaat tientallen jaren mee. Wie er later aan werkt, moet kunnen zien wat er ligt. Daarom horen een logische indeling, nette bedrading en duidelijke labels bij het werk en zijn ze geen extraatje.</p>
+      <p>Dat begint met luisteren. Hoe gebruikt u het huis of het pand, wat gaat er veranderen en wat is er al? Pas daarna komt de vraag wat er aangelegd moet worden.</p>
+      {concept && <p class="aanvullen">Aan te vullen door D.W. Install: wie is de vakman, hoelang in het vak, eventuele opleidingen en erkenningen, en een portretfoto. Persoonlijke informatie geeft op deze pagina het meeste vertrouwen.</p>}
+    </div>
+  </section>
+
+  <section class="staat">
+    <div class="baan">
+      <h2>Waar we voor staan <Bevestigen ok={waarom.bevestigd} /></h2>
+      <dl>{waarom.punten.map((p) => <div class="in-beeld"><dt>{p.titel}</dt><dd>{p.tekst}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <Werkwijze />
+  <OfferteBlok />
+</Basis>
+
+<style>
+  .beeld { aspect-ratio: 16 / 8; }
+  .visie { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem 4rem; }
+  .visie .groot { color: var(--inkt); }
+  .aanvullen { padding: 1rem 1.25rem; background: #fbeea0; border-radius: var(--hoek); font-size: 1rem; }
+  .staat { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--wit); }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; margin-top: 2.5rem; }
+  dt { font-size: 1.35rem; font-weight: 660; font-stretch: 112%; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
+  dd { margin: 0; color: var(--inkt-zacht); max-width: 48ch; }
+  @media (max-width: 48rem) { .visie, dl { grid-template-columns: 1fr; } .beeld { aspect-ratio: 4 / 3; } }
+</style>

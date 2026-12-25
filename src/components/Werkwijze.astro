@@ -1,0 +1,31 @@
+---
+import Draden from './Draden.astro';
+import Bevestigen from './Bevestigen.astro';
+import { werkwijze } from '../data/bedrijf';
+---
+<section class="sectie">
+  <div class="baan">
+    <h2>Zo gaat het in zijn werk <Bevestigen ok={werkwijze.bevestigd} /></h2>
+  </div>
+  <div class="route"><Draden richting="horizontaal" /></div>
+  <ol class="baan">
+    {werkwijze.stappen.map((s) => <li><h3>{s.titel}</h3><p class="zacht">{s.tekst}</p></li>)}
+  </ol>
+</section>
+
+<style>
+  .route { margin-top: 3rem; }
+  ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  li { position: relative; padding-top: 2.25rem; }
+  /* Lasdoos op de draden */
+  li { counter-increment: stap; }
+  li::before { content: counter(stap) / ''; display: grid; place-items: center; font-weight: 660; font-size: 1.25rem; position: absolute; top: -48px; left: 0; width: 56px; height: 56px; border: 1.5px solid var(--inkt); border-radius: var(--hoek); background: var(--wit); }
+  h3 { margin-bottom: 0.5rem; }
+  @media (max-width: 60rem) {
+    .route { display: none; }
+    ol { grid-template-columns: 1fr; gap: 0; margin-top: 2rem; }
+    li { padding: 0 0 2rem 2.9rem; }
+    li::before { top: 0.15rem; width: 28px; height: 28px; font-size: 0.95rem; z-index: 1; }
+    li:not(:last-child)::after { content: ''; position: absolute; top: 1rem; bottom: 0; left: 11px; width: 6px; background: repeating-linear-gradient(var(--aarde) 0 12px, var(--geel) 12px 24px); }
+  }
+</style>

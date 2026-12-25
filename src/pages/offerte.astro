@@ -1,0 +1,33 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Paginakop from '../components/Paginakop.astro';
+import Formulier from '../components/Formulier.astro';
+import Icoon from '../components/Icoon.astro';
+import Bevestigen from '../components/Bevestigen.astro';
+import { bedrijf, telLink } from '../data/bedrijf';
+---
+<Basis titel="Offerte aanvragen voor elektra | D.W. Install" omschrijving="Vraag een offerte aan bij D.W. Install in Purmerend voor uw groepenkast, laadpaal, verlichting, verbouwing of zakelijke installatie." belbalk={false}>
+  <Paginakop titel="Offerte aanvragen" intro="Hoe beter we uw situatie kennen, hoe preciezer de offerte. Invullen kost een paar minuten." />
+  <div class="baan rooster">
+    <Formulier soort="offerte" />
+    <aside class="stapel">
+      <h2>Handig om bij de hand te hebben</h2>
+      <ul class="vinklijst">
+        <li><Icoon naam="vink" />Een foto van de open meterkast</li>
+        <li><Icoon naam="vink" />Foto’s van de plek waar het werk moet gebeuren</li>
+        <li><Icoon naam="vink" />Een schets of plattegrond bij een verbouwing</li>
+        <li><Icoon naam="vink" />Het type van uw laadpaal, kookplaat of lampen, als u dat al weet</li>
+      </ul>
+      <p class="bel">Liever bellen? <a href={telLink}>{bedrijf.telefoon.waarde}</a> <Bevestigen ok={bedrijf.telefoon.bevestigd} /></p>
+    </aside>
+  </div>
+</Basis>
+
+<style>
+  .rooster { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; padding-bottom: 2rem; }
+  aside { position: sticky; top: 7rem; }
+  h2 { font-size: 1.4rem; }
+  .bel { padding-top: 1.25rem; border-top: 1px solid var(--lijn); }
+  .bel a { font-weight: 600; }
+  @media (max-width: 60rem) { .rooster { grid-template-columns: 1fr; } aside { position: static; } }
+</style>

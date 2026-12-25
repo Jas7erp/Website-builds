@@ -1,0 +1,136 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Knop from '../components/Knop.astro';
+import Icoon from '../components/Icoon.astro';
+import Foto from '../components/Foto.astro';
+import Draden from '../components/Draden.astro';
+import Groepenkast from '../components/Groepenkast.astro';
+import Projecten from '../components/Projecten.astro';
+import Werkwijze from '../components/Werkwijze.astro';
+import Vragen from '../components/Vragen.astro';
+import OfferteBlok from '../components/OfferteBlok.astro';
+import Bevestigen from '../components/Bevestigen.astro';
+import { waarom } from '../data/bedrijf';
+import { projecten } from '../data/projecten';
+import { bedrijfSchema } from '../data/schema';
+
+const [eerste, ...rest] = waarom.punten;
+const vragen = [
+  { vraag: 'Wat zet ik in mijn offerteaanvraag?', antwoord: 'Beschrijf wat er nu is, wat u wilt en wanneer het klaar moet zijn. Maak alvast een foto van de open meterkast. Die is handig als we contact met u opnemen.' },
+  { vraag: 'Heb ik een extra groep nodig voor een inductiekookplaat?', antwoord: 'Meestal wel. Een inductiekookplaat vraagt veel vermogen en krijgt daarom een eigen kookgroep. Of die in uw kast past, is te zien aan de vrije ruimte in de meterkast.' },
+  { vraag: 'Moet mijn groepenkast vervangen worden voor een laadpaal?', antwoord: 'Niet altijd. Een laadpaal heeft een eigen groep nodig. Is er ruimte in de kast en is de beveiliging op orde, dan kan uitbreiden genoeg zijn.' },
+  { vraag: 'Hoe weet ik of mijn installatie nog veilig is?', antwoord: 'Let op draaistoppen, een ontbrekende aardlekschakelaar, warme stopcontacten en groepen die vaak uitvallen. Zekerheid krijgt u door de installatie te laten doormeten.' },
+];
+---
+<Basis
+  titel="Elektricien in Purmerend | D.W. Install"
+  omschrijving="D.W. Install verzorgt elektra in woningen en bedrijfspanden in Purmerend. Van groepenkast en laadpaal tot stopcontacten en verlichting. Vraag een offerte aan."
+  schema={bedrijfSchema}
+>
+  <section class="hero">
+    <div class="hero-tekst">
+      <h1>Elektra goed geregeld, van meterkast tot lichtpunt.</h1>
+      <p class="groot">D.W. Install uit Purmerend werkt aan de elektra in woningen en bedrijfspanden.</p>
+      <div class="knoppen">
+        <Knop href="/offerte">Offerte aanvragen <Icoon naam="pijl" /></Knop>
+        <Knop href="/diensten" variant="lijn">Bekijk diensten</Knop>
+      </div>
+    </div>
+    <div class="hero-foto foto">
+      <Foto naam="hero" alt="Handen van een elektricien die draden aansluit in een lichtgrijze groepenkast" sizes="(max-width: 60rem) 100vw, 50vw" voorrang />
+    </div>
+  </section>
+
+  <section class="baan intro">
+    <p>Stroom valt pas op als er iets mee is. D.W. Install zorgt dat u er niet over na hoeft te denken: een kast die klopt, stopcontacten waar u ze nodig hebt en een installatie die meegroeit met uw huis of zaak.</p>
+    <div class="draden"><Draden /></div>
+  </section>
+
+  <section class="baan diensten">
+    <h2>Waar kunnen we u mee helpen?</h2>
+    <Groepenkast />
+  </section>
+
+  <section class="baan sectie waarom">
+    <h2>Waarom D.W. Install <Bevestigen ok={waarom.bevestigd} /></h2>
+    <div class="punten">
+      <div class="eerste in-beeld"><h3>{eerste.titel}</h3><p>{eerste.tekst}</p></div>
+      {rest.map((p) => <div class="in-beeld"><h3>{p.titel}</h3><p class="zacht">{p.tekst}</p></div>)}
+    </div>
+  </section>
+
+  {projecten.length > 0 && (
+    <section class="baan projecten">
+      <h2>Projecten</h2>
+      <Projecten />
+    </section>
+  )}
+
+  <Werkwijze />
+
+  <section class="baan hulp">
+    <div>
+      <h2>Veelgestelde vragen</h2>
+      <Vragen vragen={vragen} />
+    </div>
+    <aside>
+      <Icoon naam="let_op" />
+      <h3>Geen stroom?</h3>
+      <p>Loop eerst de controlelijst door. Vaak weet u binnen een paar minuten welke groep of welk apparaat de oorzaak is.</p>
+      <Knop href="/stroomstoring" variant="lijn">Naar de controlelijst</Knop>
+    </aside>
+  </section>
+
+  <OfferteBlok />
+</Basis>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1fr minmax(0, 46vw); align-items: stretch; min-height: min(46rem, calc(100dvh - 6.75rem)); }
+  .hero-tekst { align-self: center; padding: 3rem 2.5rem 3rem max(var(--rand), (100vw - 86rem) / 2 + var(--rand)); }
+  h1 { font-size: clamp(2.3rem, 3.45vw, 3.6rem); }
+  .hero .groot { margin-top: 1.4rem; max-width: 36ch; }
+  .knoppen { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.2rem; }
+  .hero-foto { position: relative; border-radius: 0 0 0 var(--hoek); }
+  .hero-foto :global(img) { position: absolute; inset: 0; }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 4rem; padding-right: calc(var(--rand) + 6rem); }
+  .intro p { max-width: 33ch; padding-block: var(--sectie); font-size: clamp(1.4rem, 2.5vw, 2.15rem); font-weight: 480; line-height: 1.32; letter-spacing: -0.012em; }
+
+  .diensten { position: relative; }
+  .diensten h2 { position: absolute; top: -4.5rem; }
+
+  .waarom h2, .projecten h2 { margin-bottom: 2.75rem; }
+  .punten { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.25rem clamp(2.5rem, 6vw, 6rem); }
+  .eerste { grid-row: span 3; padding: 2.25rem; border-radius: var(--hoek); background: var(--kast-diep); display: flex; flex-direction: column; justify-content: flex-end; min-height: 20rem; }
+  .eerste h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+  .eerste p { font-size: 1.15rem; }
+  .punten h3 { margin-bottom: 0.6rem; }
+
+  .hulp { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; padding-bottom: var(--sectie); }
+  .hulp h2 { margin-bottom: 1.25rem; }
+  aside { position: sticky; top: 7rem; padding: 2rem; background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--hoek); }
+  aside :global(.icoon) { width: 2rem; height: 2rem; color: var(--aarde); }
+  aside h3 { margin: 1rem 0 0.5rem; font-size: 1.5rem; }
+  aside p { margin-bottom: 1.5rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-tekst > * { animation: op 0.9s var(--kalm) backwards; }
+    .hero-tekst > :nth-child(2) { animation-delay: 0.1s; }
+    .hero-tekst > :nth-child(3) { animation-delay: 0.2s; }
+    .hero-foto :global(img) { animation: uitzoomen 1.6s var(--kalm); }
+    @keyframes op { from { opacity: 0; translate: 0 1.25rem; } }
+    @keyframes uitzoomen { from { scale: 1.07; } }
+  }
+
+  @media (max-width: 60rem) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-tekst { padding: 2.5rem var(--rand) 2.25rem; }
+    .hero-foto { aspect-ratio: 5 / 4; border-radius: 0; }
+    .intro { gap: 1.5rem; padding-right: var(--rand); }
+    .diensten h2 { position: static; padding-top: 1.75rem; margin-bottom: 1.5rem; }
+    .punten { grid-template-columns: 1fr; gap: 2rem; }
+    .eerste { grid-row: auto; min-height: 0; padding: 1.75rem; }
+    .hulp { grid-template-columns: 1fr; }
+    aside { position: static; }
+  }
+</style>
